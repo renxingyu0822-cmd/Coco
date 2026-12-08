@@ -84,7 +84,7 @@ Coco is an iPhone app (Apple Watch later for reminders), set up once by the fami
 
 ```
 iPhone app (SwiftUI)  ⇄  Python back end (EU server)  ⇄  OpenAI API
-                              └─ voice recognition (runs on our server)
+  └─ voice recognition (runs on the phone)
 ```
 
 The app stays thin. The API key and all agent logic live in the back end, which runs on an EU server
@@ -95,13 +95,15 @@ the two in its settings.
 
 | What | Where |
 |---|---|
-| Voice recording | OpenAI (speech → text) + our server (voice recognition) |
-| Voice fingerprint (a list of numbers, never the audio) | only our server |
+| Voice recording | OpenAI (speech → text), passed through our server, not kept |
+| Voice fingerprint (a list of numbers, never the audio) | **only the user's phone** (Keychain, this device only) |
 | Chat text, the user's name | OpenAI (Coco's replies) |
 | Coco's spoken reply | made by OpenAI |
 
-Voice recognition uses the open-source model [SpeechBrain ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb),
-running on our own server. No audio goes to a voice-recognition provider.
+Voice recognition uses the open-source model [SpeechBrain ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb)
+(Apache 2.0), converted to Core ML and **running on the iPhone**: the voice fingerprint never leaves the phone,
+and the server only gets the result ("the user" / "someone else"). Voice is biometric data (GDPR Art. 9, PIPL),
+so setting it up asks for consent first.
 
 ```
 ios/          SwiftUI app
@@ -119,8 +121,8 @@ Working now:
   then listens again (OpenAI speech-to-text and text-to-speech, through the back end).
 - **Online:** the back end runs on an EU server with HTTPS and an app password, so Coco works anywhere,
   on Wi-Fi or mobile data.
-- **Voice recognition:** the user records 3 sentences once (Settings → Voice fingerprint). After that,
-  every voice message is checked: the user, or someone else? Coco answers everyone, but treats
+- **Voice recognition, on the phone:** after agreeing, the user records 3 sentences once (Settings → Voice
+  fingerprint). After that, every voice message is checked on the phone (also works offline): the user, or someone else? Coco answers everyone, but treats
   visitors differently (friendly, no private details) and notices when it's just the TV.
   Emergencies count from anyone.
 - **Settings:** what Coco should call you, how she refers to you to others (she / he / they / just the name),

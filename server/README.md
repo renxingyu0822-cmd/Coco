@@ -11,15 +11,14 @@ Server code is in `app/`:
 - `app/settings.py` — reads `.env`, model names, shared OpenAI connection
 - `app/chat.py` — `/chat` (+ who's talking, what Coco calls the user)
 - `app/voice.py` — `/speak` + `/transcribe`
-- `app/voiceprint.py` — `/voiceprint` (is it the user's voice?)
 - `app/prompt.py` — Coco's personality + how her voice should sound
 
 Outside `app/` (not part of the server):
 - `chat_cli.py`, `coco.sh` — terminal chat for testing
 - `requirements.txt`, `.env.example`, `.env` (your key, git-ignored)
-- `requirements-voiceprint-mac.txt` / `-server.txt` — extra packages for voice recognition (big, ~1 GB)
+- `requirements-voiceprint-mac.txt` — only for `tools/export_voiceprint_coreml.py` (converts the voice model for the iPhone)
 - `deploy/` — setup files for the online server (systemd service, Caddy for HTTPS)
-- `data/` — the voice fingerprint (git-ignored, biometric data), `voiceprint_model/` — the downloaded model (git-ignored)
+- `tools/export_voiceprint_coreml.py` — voice model -> `ios/Coco/VoiceprintModel.mlpackage` (voice recognition runs on the phone)
 
 ## Setup (once)
 ```
@@ -27,11 +26,8 @@ cd server
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env      # then put your OpenAI key in .env
-# voice recognition (optional; without it those endpoints answer 503):
-.venv/bin/pip install -r requirements-voiceprint-mac.txt     # Intel Mac
-# on the Linux server: requirements-voiceprint-server.txt
 ```
-The voice model (85 MB) downloads by itself on first use, then loads offline.
+Voice recognition is not on the server any more: it runs on the iPhone (see `ios/Coco/Voiceprint.swift`).
 
 ## Run the server by hand
 ```
@@ -43,15 +39,9 @@ cd server
 ## Endpoints
 - `GET /health` → `{"ok": true, "model": "..."}`
 - `POST /speak` with `{"text": "Hello"}` → mp3 audio
-- `POST /transcribe` with an audio file upload (field `audio`, wav) →
-  `{"text": "...", "speaker": "user" | "other" | "unknown", "score": 0.82}`
-  (speech-to-text by OpenAI and the voice check run at the same time; "unknown" = no fingerprint, clip under 1 s, …)
+- `POST /transcribe` with an audio file upload (field `audio`, wav) → `{"text": "..."}` (speech-to-text by OpenAI only)
 - `POST /chat` with `{"messages": [{"role": "user", "content": "Hi", "speaker": "user"}], "user_name": "Margaret", "user_pronouns": "she/her"}`
   → `{"reply": "..."}`. `speaker`, `user_name`, `user_pronouns` are optional.
-  "other" messages get a hidden note so Coco treats them as a visitor (rules in `prompt.py`).
-- Voiceprint (`app/voiceprint.py`, wav clips): `GET /voiceprint` → `{"enrolled": true}`,
-  `POST /voiceprint/enroll` (field `clips`, 2+ files), `POST /voiceprint/check` (field `clip`) →
-  `{"score": 0.74, "is_you": true, "threshold": 0.35}`, `DELETE /voiceprint`.
-  Needs extra packages: `requirements-voiceprint-mac.txt` (Intel Mac) or `requirements-voiceprint-server.txt` (Linux).
+  `speaker` comes from the voice check on the phone. "other" messages get a hidden note so Coco treats them as a visitor (rules in `prompt.py`).
 
 On the online server every endpoint except `/health` needs the app password (header `X-Coco-Key`, see `app/auth.py`).

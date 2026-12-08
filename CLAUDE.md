@@ -60,14 +60,16 @@ not Apple's on-device speech.
   app side in git-ignored `ios/Coco/Secrets.swift`). The Mac stays the playground and the backup.
   **Update the server:** push to GitHub (only when I say so), then on the server
   `cd /opt/coco/Coco && sudo -u coco git pull && systemctl restart coco`.
-- **Voiceprint (decided 16 Nov, live on both servers 23 Nov):** speaker recognition with SpeechBrain ECAPA, runs on
-  our own servers (no audio to OpenAI), only the fingerprint numbers are stored. App: ⚙️ → Voice fingerprint.
+- **Voiceprint (decided 16 Nov; ON THE PHONE since 8 Dec):** speaker recognition with SpeechBrain ECAPA, converted to
+  Core ML (`ios/Coco/VoiceprintModel.mlpackage`, made by `server/tools/export_voiceprint_coreml.py`), runs on the iPhone
+  (`ios/Coco/Voiceprint.swift`). Fingerprint (192 numbers) only in the phone's Keychain (this device only); the server
+  only gets "user"/"other" and does no voice recognition. Consent switch before setup. App: ⚙️ → Voice fingerprint.
   Purpose: later the long-term memory only saves what the real user said; Coco still answers everyone.
-  Cut-off 0.35. Each server keeps its own fingerprint. Voice chat tags each message user / other / unknown
+  Cut-off 0.35. Voice chat tags each message user / other / unknown
   (23 Nov); grey label in the chat for testing (`Bubble.showSpeakerLabel`, hide later).
   Coco gets the tag ("[voice: someone else …]" note) and treats visitors/TV differently (rules in `prompt.py`,
   key rules repeated in the note in `chat.py`). Model loads offline once downloaded.
-- **Data flow:** voice + chat text go to **OpenAI**; the voice fingerprint stays **only on our server**.
+- **Data flow:** voice + chat text go to **OpenAI** (through our server, not kept); the voice fingerprint stays **only on the phone**.
 - **About you** (name, she/he/they, town): Settings → About you, saved on the phone, sent with each `/chat`.
   Town = default place for the weather. Moves to the server-side profile when long-term memory exists.
 - **Memory (Nov/Dec):** try open-source GBrain first, custom memory module as fallback.
@@ -127,5 +129,6 @@ Coco/
 - [x] Settings ⚙️: server switch Online / My Mac (19 Nov)
 - [x] Voiceprint: set up + "Is it me?" in the app, on the Mac and the online server (23 Nov)
 - [x] Voiceprint in voice chat: Coco knows user vs. visitor/TV; name + pronouns in Settings (23 Nov)
+- [x] Voiceprint moved onto the iPhone (Core ML + Keychain, consent step); servers do no voice recognition (8 Dec)
 - [x] First tool: weather (Open-Meteo, server tool) + weather card in the app, Mac + online (23 Nov)
 - [x] Clock: Coco knows date/time (phone's time zone) + `get_time` for other places (24 Nov)

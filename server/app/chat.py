@@ -9,7 +9,7 @@
 #   app sends:  {"messages": [{"role": "user", "content": "Hi", "speaker": "user"}]}
 #   app gets:   {"reply": "Hello! How are you today?", "cards": []}
 #   cards = pictures for the app (e.g. a weather card), made from real tool results
-#   speaker (optional, voice messages only) = who said it, from the voiceprint.
+#   speaker (optional, voice messages only) = who said it, from the voice check ON THE PHONE.
 #   We turn it into a short note in front of the text, so Coco can tell
 #   the user apart from visitors / the TV (rules: "Who is talking" in prompt.py).
 #   user_name / user_pronouns / user_town (optional, from the app's Settings) = how Coco calls

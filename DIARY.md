@@ -16,6 +16,28 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-08 (voiceprint onto the phone, steps 2-4)
+**Did:**
+- **Step 2, app** (tested on the iPhone, works, also in Airplane mode): `ios/Coco/Voiceprint.swift` runs the Core ML
+  model on the phone (CPU, ~0.23 s per clip), fingerprint in the **Keychain, this device only** (no iCloud, not in
+  backups -> new phone = set up again). Settings -> Voice fingerprint: **consent switch** "I agree that Coco keeps a
+  fingerprint of my voice on this phone" before setup; setup recordings deleted right after; Delete also resets the
+  consent. Voice chat: the phone checks who's talking while the server does speech-to-text. Same scores as the old
+  server check (0.887/0.683/0.924 same voice, 0.052 other).
+- **Step 3, server:** `/transcribe` = speech-to-text only; `app/voiceprint.py` and `/voiceprint/*` removed;
+  `requirements-voiceprint-server.txt` removed (Mac list kept for the conversion tool).
+- **Step 4:** old fingerprints (`server/data/voiceprint.json`, 192 numbers) **deleted on the Mac and the online server**.
+- README, server README, CLAUDE.md: fingerprint "only on the phone".
+
+**Found:**
+- Answers the 27 Nov feedback point "treat the voice fingerprint as biometric data": explicit consent, visitors' voices
+  not kept (only a score per message, nothing stored), voiceprint never leaves the phone.
+- Still open from that point: test the cut-off with older voices, similar family members, a hoarse/ill user; the
+  voice recording itself still goes to OpenAI for speech-to-text (Chinese provider later).
+- Not done: PyTorch/SpeechBrain are still installed on the online server (~1.5 GB), now unused.
+
+---
+
 ## 2026-12-08 (voiceprint onto the phone, step 1: model conversion)
 **Decided:**
 - **Voiceprint moves onto the iPhone (option B)**: the voice check runs on the phone, the fingerprint is kept
