@@ -10,3 +10,5 @@ speechbrain==1.0.3
 huggingface_hub<1
 sentencepiece==0.2.2
 soundfile
+# to convert the model for the iPhone (tools/export_voiceprint_coreml.py)
+coremltools==9.0

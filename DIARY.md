@@ -16,6 +16,31 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-08 (voiceprint onto the phone, step 1: model conversion)
+**Decided:**
+- **Voiceprint moves onto the iPhone (option B)**: the voice check runs on the phone, the fingerprint is kept
+  in the phone's Keychain and never leaves it; the server only gets the result. Reason: 27 Nov feedback (voice =
+  biometric data, GDPR Art. 9 / PIPL sensitive info) + trust ("your voiceprint never leaves your phone").
+  Plan: 1. convert model, 2. app (setup + check + consent step on the phone), 3. server stops doing voiceprints,
+  4. delete the stored fingerprints on both servers (ask first).
+
+**Did (step 1):**
+- `server/tools/export_voiceprint_coreml.py`: SpeechBrain ECAPA -> Core ML (`ios/Coco/VoiceprintModel.mlpackage`),
+  whole chain in one model: 16 kHz mono audio (1-30 s, any length) -> 192 numbers. **Same fingerprints as the
+  server: 0.9996-1.0003** on clips of 1.7-10.5 s. 16-bit weights, **40 MB**; ~0.25 s for a 3 s clip (Mac CPU).
+  App builds with it. New Mac-only dependency: coremltools 9.0 (in requirements-voiceprint-mac.txt).
+
+**Found (took several tries):**
+- First conversions matched only ~0.80. Cause: SpeechBrain code that uses the clip length (`x.shape`) gets frozen
+  as a constant when traced (pooling mask + per-clip normalisation) -> only right for the traced length.
+  Fix: rewrote both for unpadded clips with plain averages (identical in PyTorch: 1.000000 at 1/3/11 s).
+- Stretching mean/std over time (`expand`) crashed Core ML on this Intel Mac -> replaced by adding them after the
+  1x1 convolution (same math). torch.stft also replaced by a convolution (same result) while debugging.
+- Intel Macs compute some Core ML ops wrong on the GPU ("MPSGraph doesn't support padded tensors") -> check on CPU.
+- 8-bit weights (21 MB) changed results (0.95-0.98) -> rejected; 16-bit is exact.
+
+---
+
 ## 2026-11-24 (slides for the second presentation)
 **Did:**
 - Second presentation (**Fri 27 Nov 2026**): `docs/slides/presentation_2/coco.tex` (+ PDF), same style as the first,
