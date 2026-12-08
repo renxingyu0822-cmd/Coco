@@ -316,13 +316,19 @@ struct ContentView: View {
 
                 // 2. your voice -> text
                 phase = .thinking
-                let heardText: ChatService.Transcript
-                do { heardText = try await ChatService.transcribe(recorder.fileURL) } catch {
+                // speech -> text on the server, and at the same time: who's talking, on the phone
+                var heardText: ChatService.Transcript
+                let clip = recorder.fileURL
+                async let who = Task.detached { Voiceprint.check(clip) }.value
+                do { heardText = try await ChatService.transcribe(clip) } catch {
                     print("Transcribe error:", error)
                     messages.append(ChatMessage(fromUser: false,
                         text: "Sorry, I couldn't hear that properly. Please try again.", isError: true))
                     break
                 }
+                let speaker = await who
+                heardText.speaker = speaker.speaker   // the phone's answer, not the server's
+                heardText.score = speaker.score
                 if heardText.text.isEmpty { continue }  // nothing understood: just listen again
 
                 // 3. ask Coco (she answers everyone; who spoke is only noted, for the memory later)

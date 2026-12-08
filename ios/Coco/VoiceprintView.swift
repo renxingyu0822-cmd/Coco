@@ -3,9 +3,12 @@
 //  Coco
 //
 //  Settings → Voice fingerprint.
-//    1. Set up: you read 3 sentences, the server makes your fingerprint (server/app/voiceprint.py)
+//    0. Consent ("I agree"), since a voiceprint is biometric data
+//    1. Set up: you read 3 sentences, the PHONE makes your fingerprint (Voiceprint.swift)
 //    2. "Is it me?": say anything, see if Coco recognises you + the score (for tuning)
 //    3. Delete it
+//  Nothing goes to the server: the fingerprint stays in this phone's Keychain,
+//  the setup recordings are deleted right after.
 //
 //  Records WAV (not m4a), stops by itself when you pause, like voice chat.
 //
@@ -21,7 +24,6 @@ struct VoiceprintView: View {
     ]
 
     enum Step: Equatable {
-        case loading               // asking the server "is a fingerprint saved?"
         case idle
         case recording(Int)        // reading sentence number n (0, 1, 2)
         case saving
@@ -29,10 +31,12 @@ struct VoiceprintView: View {
         case checking              // waiting for the score
     }
 
-    @State private var step = Step.loading
+    @State private var step = Step.idle
     @State private var enrolled = false
     @State private var setupClips: [URL] = []
-    @State private var result: ChatService.VoiceCheck?
+    @State private var result: Voiceprint.Check?
+    // the user said yes to keeping a voice fingerprint (biometric data needs explicit consent)
+    @AppStorage("voiceprintConsent") private var consent = false
     @State private var message: String?            // errors / hints, shown in red
     @State private var confirmDelete = false
     @State private var recorder = VoiceRecorder(wav: true)
@@ -44,17 +48,21 @@ struct VoiceprintView: View {
             Section {
                 statusRow
             } footer: {
-                Text("Coco keeps a voice fingerprint (a list of numbers), never the recording itself. "
-                     + "It's used so Coco only remembers things you said, not the TV or visitors. "
-                     + "You can delete it any time.")
+                Text("Coco keeps a fingerprint of your voice (a list of numbers) so she can tell you apart "
+                     + "from visitors or the TV, and only remembers what you said. It stays on this phone and "
+                     + "never leaves it. The recordings are deleted right away. You can delete it any time.")
             }
 
             if case .recording(let n) = step {
                 recordingSection(n)
             } else {
                 Section {
+                    Toggle("I agree that Coco keeps a fingerprint of my voice on this phone", isOn: $consent)
+                        .disabled(busy || enrolled)
                     Button(enrolled ? "Record my voice again" : "Set up my voice") { startSetup() }
-                        .disabled(busy)
+                        .disabled(busy || !consent)
+                } footer: {
+                    if !consent { Text("Your voice is personal (biometric) data, so Coco asks first.") }
                 }
             }
 
@@ -75,7 +83,7 @@ struct VoiceprintView: View {
         .confirmationDialog("Delete your voice fingerprint?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { delete() }
         }
-        .task { await loadStatus() }
+        .onAppear { loadStatus() }
         .onDisappear { recorder.cancel() }   // leaving the screen = stop the mic
     }
 
@@ -83,10 +91,8 @@ struct VoiceprintView: View {
 
     @ViewBuilder private var statusRow: some View {
         switch step {
-        case .loading:
-            Label("Checking…", systemImage: "hourglass").foregroundStyle(.secondary)
         case .saving:
-            Label("Saving your fingerprint… (first time can take ~30 s)", systemImage: "hourglass")
+            Label("Saving your fingerprint…", systemImage: "hourglass")
                 .foregroundStyle(.secondary)
         default:
             if enrolled {
@@ -117,12 +123,13 @@ struct VoiceprintView: View {
 
             if step == .checking {
                 Label("Checking…", systemImage: "hourglass").foregroundStyle(.secondary)
-            } else if let r = result {
-                Label(r.is_you ? "That's you" : "Not you",
-                      systemImage: r.is_you ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    .foregroundStyle(r.is_you ? .green : .red)
+            } else if let r = result, let score = r.score {
+                let isYou = r.speaker == "user"
+                Label(isYou ? "That's you" : "Not you",
+                      systemImage: isYou ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .foregroundStyle(isYou ? .green : .red)
                     .font(.title3.bold())
-                Text("Score \(r.score, specifier: "%.2f")  (needs \(r.threshold, specifier: "%.2f") or more)")
+                Text("Score \(score, specifier: "%.2f")  (needs \(Voiceprint.threshold, specifier: "%.2f") or more)")
                     .foregroundStyle(.secondary)
             }
         } header: {
@@ -134,14 +141,10 @@ struct VoiceprintView: View {
 
     // ── what the buttons do ──
 
-    private func loadStatus() async {
-        do {
-            enrolled = try await ChatService.voiceprintEnrolled()
-            message = nil
-        } catch {
-            message = "Can't reach the server: \(error.localizedDescription)"
-        }
-        step = .idle
+    // everything is on the phone now, no server needed
+    private func loadStatus() {
+        enrolled = Voiceprint.isSetUp
+        if enrolled { consent = true }
     }
 
     // record one clip; nil if cancelled or nobody spoke
@@ -177,12 +180,14 @@ struct VoiceprintView: View {
                 setupClips.append(copy)
             }
             step = .saving
+            let clips = setupClips
             do {
-                try await ChatService.enrollVoiceprint(setupClips)
+                try await Task.detached { try Voiceprint.setUp(with: clips) }.value   // model work off the main thread
                 enrolled = true
             } catch {
                 message = error.localizedDescription
             }
+            for c in clips { try? FileManager.default.removeItem(at: c) }   // don't keep the recordings
             step = .idle
         }
     }
@@ -194,25 +199,17 @@ struct VoiceprintView: View {
             step = .testing
             guard let clip = await record() else { step = .idle; return }
             step = .checking
-            do {
-                result = try await ChatService.checkVoiceprint(clip)
-            } catch {
-                message = error.localizedDescription
-            }
+            let r = await Task.detached { Voiceprint.check(clip) }.value
+            if r.score == nil { message = "Couldn't check that one. Please say a full sentence." } else { result = r }
             step = .idle
         }
     }
 
     private func delete() {
-        Task {
-            do {
-                try await ChatService.deleteVoiceprint()
-                enrolled = false
-                result = nil
-            } catch {
-                message = error.localizedDescription
-            }
-        }
+        Voiceprint.forget()
+        enrolled = false
+        consent = false     // setting it up again asks again
+        result = nil
     }
 }
 
