@@ -16,6 +16,26 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-09 (status: voiceprint privacy closed, app size)
+**Status:**
+- Voiceprint runs fully on the iPhone (Core ML + Keychain, consent step); the servers do no voice recognition.
+- **App size: ~42 MB** (voiceprint model 40 MB, rest ~2 MB; before: ~2 MB). Fine for a phone app.
+  8-bit model (~21 MB) possible later, but it changed the scores, so not now.
+
+**Found:**
+- Engineers at a company building voice agents use **sherpa-onnx** (open source, Apache 2.0, Android + iOS) for
+  on-device speaker recognition: same idea as ours. It also does **speech-to-text on the phone**, which could keep
+  the voice off the servers too (later, e.g. for the Chinese version). Not tried; sizes/accuracy not checked.
+- On-device does not remove every duty: still biometric data -> consent (done) + privacy notice (later); visitors'
+  voices are briefly checked (not kept); the voice audio still goes to OpenAI for speech-to-text.
+
+**Decided:**
+- **Voiceprint privacy (27 Nov feedback) counts as solved** for now. Open side points: privacy notice,
+  where speech-to-text runs for China.
+- Next topic: meeting real users (feedback priority 1) and what goes into the 11 Dec update.
+
+---
+
 ## 2026-12-08 (voiceprint onto the phone, steps 2-4)
 **Did:**
 - **Step 2, app** (tested on the iPhone, works, also in Airplane mode): `ios/Coco/Voiceprint.swift` runs the Core ML
