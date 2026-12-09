@@ -106,6 +106,11 @@ listening, no buttons to remember.
    (grandchild, studying abroad) instead, which isn't easy for them (rare, only my family).
 5. **Distance and time zones (my aunt's family).** Their mother lives alone, they live in another country. They are
    very worried, can't keep track of her health, and with the time difference they hardly talk to her.
+6. **Finding something to watch.** My grandma loves Douyin (抖音) videos but finds the app hard to use. Our
+   neighbours love TV series, but new series are spread across different apps (iQIYI, Tencent Video, Youku...), so
+   they need their children to find them. -> fits the teach -> learn -> use pipeline (steps inside an app, taught by
+   the family). Coco can't tap inside other apps, but it can find which app has a series (needs web search: back
+   for a real reason) and open that app, often right on the series. Natural second use case after the TV.
 
 **Decided (new direction):**
 - Core idea: *the family teaches Coco once, Coco helps the parent every day.* Coco never gets tired of being asked.

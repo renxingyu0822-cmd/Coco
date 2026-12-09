@@ -129,17 +129,19 @@
 % ───────────────────────── 5. what they told me ─────────────────────────
 \begin{frame}[t]{What they told me}
   \vspace*{-0.1cm}
-  \begin{tikzpicture}[p/.style={card,text width=6.0cm,inner sep=6pt,font=\small}]
+  \begin{tikzpicture}[p/.style={card,text width=3.98cm,inner sep=6pt,font=\small}]
     \node[p,dark,text width=13.25cm] (top) at (0,0) {\textbf{\large ``They're busy''}\par\vspace{0.2em}\small
       they don't want to bother their children (\zh{不想麻烦子女}), so problems stay hidden.};
-    \node[p,anchor=north west] (a) at ([yshift=-0.25cm]top.south west) {\topbox{6.0cm}{1.55cm}{\textbf{Forgetting}\par\footnotesize
-      appointments, medical conditions, next week's plans, the pot on the stove (burnt).}};
-    \node[p,anchor=north west] (b) at ([xshift=7.25cm]a.north west) {\topbox{6.0cm}{1.55cm}{\textbf{Forgetting what the family taught}\par\footnotesize
-      how the TV or the hot-water machine works, which medicine, which food is OK.}};
-    \node[p,anchor=north west] (c) at ([yshift=-0.25cm]a.south west) {\topbox{6.0cm}{1.55cm}{\textbf{Distance and time zones}\par\footnotesize
-      my aunt's family lives abroad: they can't follow their mother's health and hardly talk.}};
-    \node[p,anchor=north west] at ([xshift=7.25cm]c.north west) {\topbox{6.0cm}{1.55cm}{\textbf{Ads and fraud}\par\footnotesize
-      can't tell if an ad is real; ads trick them into apps that keep popping up.}};
+    \node[p] (a) at (0,-1.55) {\topbox{3.98cm}{1.75cm}{\textbf{Forgetting}\par\footnotesize
+      appointments, plans, the pot on the stove (burnt)}};
+    \node[p] (b) at (4.62,-1.55) {\topbox{3.98cm}{1.75cm}{\textbf{Forgetting what they were taught}\par\footnotesize
+      the TV, the hot-water machine, medicine, food}};
+    \node[p] (c) at (9.24,-1.55) {\topbox{3.98cm}{1.75cm}{\textbf{Finding something to watch}\par\footnotesize
+      Douyin is hard to use; new series are spread across apps}};
+    \node[p,text width=6.29cm] (d) at (0,-3.95) {\topbox{6.29cm}{1.2cm}{\textbf{Distance and time zones}\par\footnotesize
+      my aunt's family lives abroad: they can't follow their mother's health and hardly talk}};
+    \node[p,text width=6.29cm] (e) at (6.93,-3.95) {\topbox{6.29cm}{1.2cm}{\textbf{Ads and fraud}\par\footnotesize
+      can't tell if an ad is real; ads trick them into apps that keep popping up}};
   \end{tikzpicture}
 \end{frame}
 
@@ -274,7 +276,7 @@
     \draw[arr] (4.17,-1.35) -- (4.57,-1.35);
     \draw[arr] (8.77,-1.35) -- (9.17,-1.35);
   \end{tikzpicture}\par\vspace{0.7em}
-  {\small Then back to my grandparents to test it.}\par\vspace{0.3em}
+  {\small Then back to my grandparents to test it.\\[0.3em] \textbf{Next use case:} finding something to watch (which app has the series, open it, guide them).}\par\vspace{0.3em}
   \smallnote{Also: voice fingerprint tests with older voices. Code: github.com/renxingyu0822-cmd/Coco}
 \end{frame}
 
