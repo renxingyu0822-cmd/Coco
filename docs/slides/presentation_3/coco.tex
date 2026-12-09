@@ -216,16 +216,20 @@
 
 % ───────────────────────── 9. memory ─────────────────────────
 \begin{frame}[t]{Memory: our own, on the phone}
-  \vspace*{0.1cm}
-  \begin{tikzpicture}[l/.style={card,text width=2.75cm,inner sep=7pt}]
-    \node[l] at (0,0)     {\topbox{2.75cm}{1.95cm}{\textbf{Right now}\par\vspace{0.3em}\small the current chat}};
-    \node[l] at (3.35,0)  {\topbox{2.75cm}{1.95cm}{\textbf{Temporary}\par\vspace{0.3em}\small deleted after the date}};
-    \node[l] at (6.7,0)   {\topbox{2.75cm}{1.95cm}{\textbf{About the parent}\par\vspace{0.3em}\small private}};
-    \node[l,dark] at (10.05,0) {\topbox{2.75cm}{1.95cm}{\textbf{From the family}\par\vspace{0.3em}\small how-tos, pills, food}};
-    \node[card,dark,text width=12.75cm,inner sep=8pt] at (0,-3.0) {%
+  \vspace*{-0.2cm}
+  \begin{tikzpicture}[l/.style={card,text width=2.86cm,inner sep=7pt}]
+    \node[l] at (0,0)     {\topbox{2.86cm}{1.55cm}{\textbf{Right now}\par\vspace{0.3em}\small the current chat}};
+    \node[l] at (3.46,0)  {\topbox{2.86cm}{1.55cm}{\textbf{Temporary}\par\vspace{0.3em}\small deleted after the date}};
+    \node[l] at (6.92,0)   {\topbox{2.86cm}{1.55cm}{\textbf{The parent}\par\vspace{0.3em}\small private}};
+    \node[l,dark] at (10.38,0) {\topbox{2.86cm}{1.55cm}{\textbf{From family}\par\vspace{0.3em}\small how-tos, pills, food}};
+    \node[card,dark,text width=13.25cm,inner sep=7pt] at (0,-2.45) {%
       \textbf{Privacy:} stays on the phone $\cdot$ ``Forget that'' $\cdot$ only the real user's words};
-  \end{tikzpicture}\par\vspace{0.8em}
-  \smallnote{No GBrain: built for a general companion. Layers inspired by engineers who build memory for an in-car AI assistant.}
+    \node[card,text width=6.0cm,inner sep=7pt,font=\small] at (0,-3.55) {\topbox{6.0cm}{1.2cm}{%
+      \textbf{We lose:} backup to a new phone, use on a second device}};
+    \node[card,text width=6.0cm,inner sep=7pt,font=\small] at (7.25,-3.55) {\topbox{6.0cm}{1.2cm}{%
+      \textbf{But:} the iPhone backup restores it; the family resends instructions; no user's memory can reach another}};
+  \end{tikzpicture}\par\vspace{0.5em}
+  \smallnote{No GBrain (built for a general companion). Layers inspired by an in-car AI assistant team.}
 \end{frame}
 
 % ───────────────────────── 10. next two weeks ─────────────────────────
