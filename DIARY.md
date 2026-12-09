@@ -16,6 +16,29 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-09 (Chinese: whole app + Coco in Mandarin)
+**Found:** my parents installed Coco on my grandparents' phone. Their feedback: hard to use, they didn't know which
+button to press or how to start/stop voice chat (too much to remember). They spoke Mandarin to it, but the app was
+English-only (speech-to-text fixed to "en", prompt "always reply in English").
+
+**Did:**
+- Language **English / 中文**: **中/EN button** at the top of the chat screen + Settings → Language. In 中文 the whole
+  app is Chinese (chat, settings, voiceprint with Chinese setup sentences, weather card with Chinese weather words),
+  speech-to-text listens for Mandarin, Coco answers in simple, warm Chinese (您), the voice speaks Chinese.
+  App: `tr("English", "中文")` next to each other in the code (`ios/Coco/Lang.swift`). Server: `language` with /chat
+  and /transcribe (default English, so old app versions still work).
+- **Emergency number from the phone's time zone:** 120 (ambulance) / 110 (police) in China, else 112. Before, Coco
+  told a Chinese user in Shanghai to call 112.
+- Tested on the Mac + online (pushed, server updated): Chinese weather, "我摔倒了" -> 120, Chinese speech-to-text.
+
+**Still English:** the iPhone's own microphone-permission popup (follows the phone's language, not ours); city names
+from the weather service.
+
+**Decided (next step, from my grandparents' feedback):** parent mode = voice only: open the app, Coco starts
+listening, no buttons to remember.
+
+---
+
 ## 2026-12-09 (talks with older adults + families: the problems, new direction)
 **Who I talked to (10 people, 4 households, before 9 Dec):**
 - 7 older adults: my grandparents (couple), my grandma's sister + her husband (couple), our neighbours (older couple,
