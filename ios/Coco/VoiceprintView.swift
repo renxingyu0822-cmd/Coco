@@ -17,11 +17,16 @@ import SwiftUI
 
 struct VoiceprintView: View {
     // what you read out loud when setting up (different sounds = better fingerprint)
-    private let sentences = [
+    // (in Chinese mode: Chinese sentences, so the fingerprint learns how you sound speaking Chinese)
+    private var sentences: [String] { Lang.isChinese ? [
+        "早上好，Coco。我昨晚睡得很好，现在想喝一杯热茶。",
+        "请提醒我今天晚饭以后给女儿打个电话。",
+        "今天天气真好，我想去公园里走一走，晒晒太阳。",
+    ] : [
         "Good morning, Coco. I slept well and I'm looking forward to a cup of tea.",
         "Please remind me to call my daughter this evening after dinner.",
         "The weather is lovely today, so I might go for a walk in the park.",
-    ]
+    ] }
 
     enum Step: Equatable {
         case idle
@@ -37,6 +42,7 @@ struct VoiceprintView: View {
     @State private var result: Voiceprint.Check?
     // the user said yes to keeping a voice fingerprint (biometric data needs explicit consent)
     @AppStorage("voiceprintConsent") private var consent = false
+    @AppStorage(ChatService.languageKey) private var language = "en"   // English / 中文 (Lang.swift)
     @State private var message: String?            // errors / hints, shown in red
     @State private var confirmDelete = false
     @State private var recorder = VoiceRecorder(wav: true)
@@ -48,28 +54,32 @@ struct VoiceprintView: View {
             Section {
                 statusRow
             } footer: {
-                Text("Coco keeps a fingerprint of your voice (a list of numbers) so she can tell you apart "
-                     + "from visitors or the TV, and only remembers what you said. It stays on this phone and "
-                     + "never leaves it. The recordings are deleted right away. You can delete it any time.")
+                Text(tr("Coco keeps a fingerprint of your voice (a list of numbers) so she can tell you apart "
+                        + "from visitors or the TV, and only remembers what you said. It stays on this phone and "
+                        + "never leaves it. The recordings are deleted right away. You can delete it any time.",
+                        "Coco会保存您声音的「指纹」（一串数字），这样她能分清是您、客人还是电视在说话，"
+                        + "也只记住您说的话。声纹只保存在这部手机上，不会传出去。录音会马上删除。您随时可以删除声纹。"))
             }
 
             if case .recording(let n) = step {
                 recordingSection(n)
             } else {
                 Section {
-                    Toggle("I agree that Coco keeps a fingerprint of my voice on this phone", isOn: $consent)
+                    Toggle(tr("I agree that Coco keeps a fingerprint of my voice on this phone",
+                              "我同意Coco在这部手机上保存我的声纹"), isOn: $consent)
                         .disabled(busy || enrolled)
-                    Button(enrolled ? "Record my voice again" : "Set up my voice") { startSetup() }
+                    Button(enrolled ? tr("Record my voice again", "重新录我的声音") : tr("Set up my voice", "设置我的声音")) { startSetup() }
                         .disabled(busy || !consent)
                 } footer: {
-                    if !consent { Text("Your voice is personal (biometric) data, so Coco asks first.") }
+                    if !consent { Text(tr("Your voice is personal (biometric) data, so Coco asks first.",
+                                          "您的声音属于个人敏感（生物识别）信息，所以Coco要先问您。")) }
                 }
             }
 
             if enrolled {
                 testSection
                 Section {
-                    Button("Delete my voice fingerprint", role: .destructive) { confirmDelete = true }
+                    Button(tr("Delete my voice fingerprint", "删除我的声纹"), role: .destructive) { confirmDelete = true }
                         .disabled(busy)
                 }
             }
@@ -78,10 +88,10 @@ struct VoiceprintView: View {
                 Section { Text(message).foregroundStyle(.red) }
             }
         }
-        .navigationTitle("Voice fingerprint")
+        .navigationTitle(tr("Voice fingerprint", "声纹"))
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Delete your voice fingerprint?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) { delete() }
+        .confirmationDialog(tr("Delete your voice fingerprint?", "删除您的声纹吗？"), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(tr("Delete", "删除"), role: .destructive) { delete() }
         }
         .onAppear { loadStatus() }
         .onDisappear { recorder.cancel() }   // leaving the screen = stop the mic
@@ -92,13 +102,13 @@ struct VoiceprintView: View {
     @ViewBuilder private var statusRow: some View {
         switch step {
         case .saving:
-            Label("Saving your fingerprint…", systemImage: "hourglass")
+            Label(tr("Saving your fingerprint…", "正在保存声纹…"), systemImage: "hourglass")
                 .foregroundStyle(.secondary)
         default:
             if enrolled {
-                Label("Your voice is set up", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                Label(tr("Your voice is set up", "声纹已设置好"), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             } else {
-                Label("Not set up yet", systemImage: "waveform").foregroundStyle(.secondary)
+                Label(tr("Not set up yet", "还没有设置"), systemImage: "waveform").foregroundStyle(.secondary)
             }
         }
     }
@@ -108,34 +118,35 @@ struct VoiceprintView: View {
             Text("“\(sentences[n])”")
                 .font(.title3)
                 .padding(.vertical, 6)
-            Label("Listening… read it out loud, then pause", systemImage: "mic.fill")
+            Label(tr("Listening… read it out loud, then pause", "我在听…请大声读出来，读完停一下"), systemImage: "mic.fill")
                 .foregroundStyle(.red)
-            Button("Cancel", role: .cancel) { recorder.cancel() }
+            Button(tr("Cancel", "取消"), role: .cancel) { recorder.cancel() }
         } header: {
-            Text("Sentence \(n + 1) of \(sentences.count)")
+            Text(tr("Sentence \(n + 1) of \(sentences.count)", "第\(n + 1)句，共\(sentences.count)句"))
         }
     }
 
     private var testSection: some View {
         Section {
-            Button(step == .testing ? "Listening… say something" : "Is it me?") { test() }
+            Button(step == .testing ? tr("Listening… say something", "我在听…请说句话") : tr("Is it me?", "是我吗？")) { test() }
                 .disabled(busy)
 
             if step == .checking {
-                Label("Checking…", systemImage: "hourglass").foregroundStyle(.secondary)
+                Label(tr("Checking…", "检查中…"), systemImage: "hourglass").foregroundStyle(.secondary)
             } else if let r = result, let score = r.score {
                 let isYou = r.speaker == "user"
-                Label(isYou ? "That's you" : "Not you",
+                Label(isYou ? tr("That's you", "是您") : tr("Not you", "不是您"),
                       systemImage: isYou ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .foregroundStyle(isYou ? .green : .red)
                     .font(.title3.bold())
-                Text("Score \(score, specifier: "%.2f")  (needs \(Voiceprint.threshold, specifier: "%.2f") or more)")
+                Text(tr("Score \(String(format: "%.2f", score))  (needs \(String(format: "%.2f", Voiceprint.threshold)) or more)",
+                        "分数 \(String(format: "%.2f", score))（需要 \(String(format: "%.2f", Voiceprint.threshold)) 以上）"))
                     .foregroundStyle(.secondary)
             }
         } header: {
-            Text("Test")
+            Text(tr("Test", "测试"))
         } footer: {
-            Text("Try it yourself, then let someone else (or the TV) try.")
+            Text(tr("Try it yourself, then let someone else (or the TV) try.", "先自己试，再让别人（或电视）试试。"))
         }
     }
 
@@ -150,17 +161,17 @@ struct VoiceprintView: View {
     // record one clip; nil if cancelled or nobody spoke
     private func record() async -> URL? {
         guard await recorder.askPermission() else {
-            message = "Coco needs the microphone. Allow it in Settings → Apps → Coco."
+            message = tr("Coco needs the microphone. Allow it in Settings → Apps → Coco.", "Coco需要麦克风。请在手机「设置 → App → Coco」里打开。")
             return nil
         }
         do {
             switch try await recorder.listen() {
             case .spoke: return recorder.fileURL
-            case .silent: message = "I didn't hear anything. Try again a bit louder."
+            case .silent: message = tr("I didn't hear anything. Try again a bit louder.", "我什么也没听到。请大声一点再试。")
             case .cancelled: break
             }
         } catch {
-            message = "Recording failed: \(error.localizedDescription)"
+            message = tr("Recording failed: ", "录音失败：") + error.localizedDescription
         }
         return nil
     }
@@ -200,7 +211,7 @@ struct VoiceprintView: View {
             guard let clip = await record() else { step = .idle; return }
             step = .checking
             let r = await Task.detached { Voiceprint.check(clip) }.value
-            if r.score == nil { message = "Couldn't check that one. Please say a full sentence." } else { result = r }
+            if r.score == nil { message = tr("Couldn't check that one. Please say a full sentence.", "这次没法识别。请说一整句话。") } else { result = r }
             step = .idle
         }
     }

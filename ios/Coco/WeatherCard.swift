@@ -44,6 +44,7 @@ struct WeatherInfo: Codable, Equatable {
 
 struct WeatherCard: View {
     let info: WeatherInfo
+    @AppStorage(ChatService.languageKey) private var language = "en"   // English / 中文 (Lang.swift)
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -61,7 +62,8 @@ struct WeatherCard: View {
                         .font(.title2.bold())
                     Text(dayLabel)
                         .font(.headline)
-                    Text((info.now?.weather ?? info.weather).capitalizedFirst)
+                    Text(Lang.isChinese ? Self.chineseWords(code: info.now?.code ?? info.code)
+                                        : (info.now?.weather ?? info.weather).capitalizedFirst)
                         .font(.title3)
                         .foregroundStyle(.secondary)
                 }
@@ -73,9 +75,9 @@ struct WeatherCard: View {
                     .font(.system(size: 52, weight: .bold, design: .rounded))
                 VStack(alignment: .leading, spacing: 2) {
                     if let now = info.now {
-                        Text("Feels like \(degrees(now.feels_like_c))")
+                        Text(tr("Feels like ", "体感 ") + degrees(now.feels_like_c))
                     }
-                    Text("Low \(degrees(info.low_c)) · High \(degrees(info.high_c))")
+                    Text(tr("Low ", "最低 ") + degrees(info.low_c) + " · " + tr("High ", "最高 ") + degrees(info.high_c))
                 }
                 .font(.title3)
                 .foregroundStyle(.secondary)
@@ -84,16 +86,16 @@ struct WeatherCard: View {
             // rain + wind
             HStack(spacing: 22) {
                 if let rain = info.chance_of_rain_percent {
-                    Label("\(rain) % rain", systemImage: "drop.fill")
+                    Label(tr("\(rain) % rain", "降雨 \(rain)%"), systemImage: "drop.fill")
                 }
                 if let wind = info.now?.wind_kmh ?? info.max_wind_kmh {
-                    Label("\(Int(wind.rounded())) km/h", systemImage: "wind")
+                    Label(tr("", "风 ") + "\(Int(wind.rounded())) km/h", systemImage: "wind")
                 }
             }
             .font(.title3)
 
             // the free plan asks us to credit them
-            Text("Weather data: Open-Meteo.com")
+            Text(tr("Weather data: Open-Meteo.com", "天气数据：Open-Meteo.com"))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
@@ -107,6 +109,7 @@ struct WeatherCard: View {
 
     // "tomorrow, Tuesday 24 November" -> "Tomorrow, Tue 24"; "Friday 27 November" -> "Fri 27" (no month: short)
     private var dayLabel: String {
+        if Lang.isChinese { return chineseDay }
         let months = ["January", "February", "March", "April", "May", "June", "July", "August",
                       "September", "October", "November", "December"]
         let weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -114,6 +117,42 @@ struct WeatherCard: View {
             .filter { !months.contains($0) }
             .map { weekdays.contains($0) ? String($0.prefix(3)) : $0 }
             .joined(separator: " ").capitalizedFirst
+    }
+
+    // "tomorrow, Tuesday 24 November" -> "明天 · 周二 24日"
+    private var chineseDay: String {
+        let weekdays = ["Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "Thursday": "周四",
+                        "Friday": "周五", "Saturday": "周六", "Sunday": "周日"]
+        let words = info.day.replacingOccurrences(of: ",", with: "").split(separator: " ").map(String.init)
+        var parts: [String] = []
+        if words.first == "today" { parts.append("今天") }
+        if words.first == "tomorrow" { parts.append("明天") }
+        if let w = words.first(where: { weekdays[$0] != nil }) { parts.append(weekdays[w]!) }
+        if let d = words.first(where: { Int($0) != nil }) { parts.append(d + "日") }
+        return parts.joined(separator: " · ")
+    }
+
+    // weather code (WMO) -> a few Chinese words (the server's words are English)
+    static func chineseWords(code: Int) -> String {
+        switch code {
+        case 0: "晴"
+        case 1: "晴，少云"
+        case 2: "多云"
+        case 3: "阴"
+        case 45, 48: "雾"
+        case 51...57: "毛毛雨"
+        case 61, 80: "小雨"
+        case 63, 81: "中雨"
+        case 65, 82: "大雨"
+        case 66, 67: "冻雨"
+        case 71, 85: "小雪"
+        case 73: "中雪"
+        case 75, 86: "大雪"
+        case 77: "雪粒"
+        case 95: "雷阵雨"
+        case 96, 99: "雷阵雨，有冰雹"
+        default: "多云"
+        }
     }
 
     // weather code (WMO, from Open-Meteo) -> Apple weather symbol + colours for its layers

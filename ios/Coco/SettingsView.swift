@@ -25,71 +25,74 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Language", selection: $language) {
+                    Picker(tr("Language", "语言"), selection: $language) {
                         Text("English").tag("en")
                         Text("中文").tag("zh")
                     }
                     .pickerStyle(.segmented)
                 } header: {
-                    Text("Language")
+                    Text(tr("Language", "语言"))
                 } footer: {
-                    Text("What Coco listens for and speaks. 中文 = Mandarin.")
+                    Text(tr("The whole app, and what Coco listens for and speaks. 中文 = Mandarin.",
+                            "整个App的语言，也是Coco听和说的语言。中文 = 普通话。"))
                 }
 
                 Section {
-                    LabeledContent("Your name") {
-                        TextField("e.g. Margaret, Oma", text: $userName)
+                    LabeledContent(tr("Your name", "您的称呼")) {
+                        TextField(tr("e.g. Margaret, Oma", "例如：王奶奶、老李"), text: $userName)
                             .multilineTextAlignment(.trailing)
                             .textInputAutocapitalization(.words)
                             .autocorrectionDisabled()
                     }
-                    Picker("When Coco talks about you", selection: $userPronouns) {
-                        Text("Just my name").tag("")
-                        Text("she / her").tag("she/her")
-                        Text("he / him").tag("he/him")
-                        Text("they / them").tag("they/them")
+                    Picker(tr("When Coco talks about you", "Coco提到您时用"), selection: $userPronouns) {
+                        Text(tr("Just my name", "只用称呼")).tag("")
+                        Text(tr("she / her", "她")).tag("she/her")
+                        Text(tr("he / him", "他")).tag("he/him")
+                        Text(tr("they / them", "TA")).tag("they/them")
                     }
-                    LabeledContent("Your town") {
-                        TextField("e.g. Hannover, Beijing", text: $userTown)
+                    LabeledContent(tr("Your town", "您住的城市")) {
+                        TextField(tr("e.g. Hannover, Beijing", "例如：北京、上海"), text: $userTown)
                             .multilineTextAlignment(.trailing)
                             .textInputAutocapitalization(.words)
                             .autocorrectionDisabled()
                     }
                 } header: {
-                    Text("About you")
+                    Text(tr("About you", "关于您"))
                 } footer: {
-                    Text("Coco uses your name now and then. \"When Coco talks about you\" is how she refers to you to other people, like a visitor. Your town is for the weather when you don't say where.")
+                    Text(tr("Coco uses your name now and then. \"When Coco talks about you\" is how she refers to you to other people, like a visitor. Your town is for the weather when you don't say where.",
+                            "Coco聊天时会用您的称呼。「Coco提到您时用」是她跟别人（比如客人）说起您时的叫法。城市用来查天气（您没说哪里的时候）。"))
                 }
 
                 Section {
-                    Picker("Server", selection: $server) {
-                        Text("Online").tag("online")
-                        Text("My Mac").tag("mac")
+                    Picker(tr("Server", "服务器"), selection: $server) {
+                        Text(tr("Online", "在线")).tag("online")
+                        Text(tr("My Mac", "我的Mac")).tag("mac")
                     }
                     .pickerStyle(.segmented)
 
                     statusLine
                 } header: {
-                    Text("Server")
+                    Text(tr("Server", "服务器"))
                 } footer: {
                     Text(server == "online"
-                         ? "Works anywhere, Wi-Fi or mobile data."
-                         : "Mac must be on the same Wi-Fi and the server running (type coco in the Mac's terminal).")
+                         ? tr("Works anywhere, Wi-Fi or mobile data.", "在哪儿都能用，Wi-Fi或手机流量都可以。")
+                         : tr("Mac must be on the same Wi-Fi and the server running (type coco in the Mac's terminal).",
+                              "Mac要在同一个Wi-Fi上，并且服务器在运行（在Mac终端输入 coco）。"))
                 }
 
-                Section("Voice") {
+                Section(tr("Voice", "声音")) {
                     NavigationLink {
                         VoiceprintView()
                     } label: {
-                        Label("Voice fingerprint", systemImage: "waveform.badge.person.crop")
+                        Label(tr("Voice fingerprint", "声纹"), systemImage: "waveform.badge.person.crop")
                     }
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(tr("Settings", "设置"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tr("Done", "完成")) { dismiss() }
                 }
             }
             // check the server when the screen opens and after every switch
@@ -104,11 +107,11 @@ struct SettingsView: View {
     @ViewBuilder private var statusLine: some View {
         switch status {
         case .checking:
-            Label("Checking…", systemImage: "hourglass").foregroundStyle(.secondary)
+            Label(tr("Checking…", "检查中…"), systemImage: "hourglass").foregroundStyle(.secondary)
         case .ok:
-            Label("Connected", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+            Label(tr("Connected", "已连接"), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
         case .unreachable:
-            Label("Can't reach it", systemImage: "xmark.circle.fill").foregroundStyle(.red)
+            Label(tr("Can't reach it", "连不上"), systemImage: "xmark.circle.fill").foregroundStyle(.red)
         }
     }
 }

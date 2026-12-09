@@ -77,9 +77,9 @@ enum Voiceprint {
         case tooShort, noModel, keychain
         var errorDescription: String? {
             switch self {
-            case .tooShort: return "Recording too short, please say a full sentence."
-            case .noModel:  return "The voice check couldn't start on this phone."
-            case .keychain: return "Couldn't save the fingerprint on this phone."
+            case .tooShort: return tr("Recording too short, please say a full sentence.", "录音太短，请说一整句话。")
+            case .noModel:  return tr("The voice check couldn't start on this phone.", "这部手机上无法启动声纹识别。")
+            case .keychain: return tr("Couldn't save the fingerprint on this phone.", "无法在这部手机上保存声纹。")
             }
         }
     }

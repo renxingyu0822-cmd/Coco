@@ -40,8 +40,9 @@ enum Phase { case idle, listening, thinking, speaking }
 
 struct ContentView: View {
     @State private var messages: [ChatMessage] = [
-        ChatMessage(fromUser: false, text: "Hello! I'm Coco. How are you today?")
+        ChatMessage(fromUser: false, text: Lang.greeting)
     ]
+    @AppStorage(ChatService.languageKey) private var language = "en"   // English / 中文 (Lang.swift)
     @State private var input = ""
     @FocusState private var typing: Bool         // keyboard on the text box? (false = put keyboard away)
     @State private var waiting = false  // true while Coco is "thinking" (shows the grey bubble)
@@ -73,6 +74,12 @@ struct ContentView: View {
         }
         .animation(.easeInOut(duration: 0.3), value: inConversation)  // smooth switch between modes
         .sheet(isPresented: $showSettings) { SettingsView() }
+        // switched language before saying anything -> greet again in the new language
+        .onChange(of: language) {
+            if messages.count == 1, !messages[0].fromUser {
+                messages = [ChatMessage(fromUser: false, text: Lang.greeting)]
+            }
+        }
     }
 
     // ── text mode: header ──
@@ -91,7 +98,19 @@ struct ContentView: View {
                     .frame(width: 48, height: 48)  // big enough to hit
                     .background(Circle().fill(Color(.secondarySystemBackground)))
             }
-            .accessibilityLabel(voiceOn ? "Voice on" : "Voice off")
+            .accessibilityLabel(voiceOn ? tr("Voice on", "声音开") : tr("Voice off", "声音关"))
+
+            // 中 / EN: switch the whole app between English and Chinese
+            Button {
+                language = language == "zh" ? "en" : "zh"
+            } label: {
+                Text(language == "zh" ? "EN" : "中")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 48, height: 48)
+                    .background(Circle().fill(Color(.secondarySystemBackground)))
+            }
+            .accessibilityLabel(language == "zh" ? "Switch to English" : "切换到中文")
 
             // ⚙️ settings (server switch, later voice fingerprint)
             Button {
@@ -103,7 +122,7 @@ struct ContentView: View {
                     .frame(width: 48, height: 48)
                     .background(Circle().fill(Color(.secondarySystemBackground)))
             }
-            .accessibilityLabel("Settings")
+            .accessibilityLabel(tr("Settings", "设置"))
         }
         .padding(.horizontal)
         .padding(.vertical, 6)
@@ -130,7 +149,7 @@ struct ContentView: View {
                     }
                 }
 
-                Text("Tap Coco to start voice chat")
+                Text(tr("Tap Coco to start voice chat", "点熊猫，开始语音聊天"))
                     .font(.headline)
                     .foregroundStyle(.primary)
             }
@@ -143,7 +162,7 @@ struct ContentView: View {
         .disabled(waiting)
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .accessibilityLabel("Tap Coco to start voice chat")
+        .accessibilityLabel(tr("Tap Coco to start voice chat", "点熊猫，开始语音聊天"))
     }
 
     // ── voice mode: big stop button at the top ──
@@ -155,7 +174,7 @@ struct ContentView: View {
                     .foregroundStyle(.white)
                     .frame(width: 56, height: 56)
                     .background(Circle().fill(Color.red))
-                Text("Stop voice chat")
+                Text(tr("Stop voice chat", "结束语音聊天"))
                     .font(.title2.bold())
                     .foregroundStyle(.primary)
                 Spacer()
@@ -163,7 +182,7 @@ struct ContentView: View {
             .padding()
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Stop voice chat")
+        .accessibilityLabel(tr("Stop voice chat", "结束语音聊天"))
     }
 
     // ── the bubbles, jumps to the newest message ──
@@ -175,7 +194,7 @@ struct ContentView: View {
                         Bubble(message: msg).id(msg.id)
                     }
                     if waiting {
-                        Bubble(message: ChatMessage(fromUser: false, text: "Coco is thinking…"))
+                        Bubble(message: ChatMessage(fromUser: false, text: tr("Coco is thinking…", "Coco在想…")))
                             .opacity(0.6)
                             .id("thinking")
                     }
@@ -223,9 +242,9 @@ struct ContentView: View {
 
     private var phaseText: String {
         switch phase {
-        case .listening: "Listening… just talk"
-        case .thinking: "Coco is thinking…"
-        case .speaking: "Coco is speaking…"
+        case .listening: tr("Listening… just talk", "我在听…请说吧")
+        case .thinking: tr("Coco is thinking…", "Coco在想…")
+        case .speaking: tr("Coco is speaking…", "Coco在说话…")
         case .idle: " "
         }
     }
@@ -233,7 +252,7 @@ struct ContentView: View {
     // ── text mode: text field + round send button ──
     private var inputRow: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            TextField("Type a message…", text: $input, axis: .vertical)
+            TextField(tr("Type a message…", "输入消息…"), text: $input, axis: .vertical)
                 .font(.title3)
                 .lineLimit(1...4)
                 .padding(.horizontal, 16)
@@ -242,7 +261,7 @@ struct ContentView: View {
                 .focused($typing)
 
             RoundButton(systemName: "arrow.up", enabled: !trimmed.isEmpty && !waiting, action: sendTyped)
-                .accessibilityLabel("Send")
+                .accessibilityLabel(tr("Send", "发送"))
         }
         .padding()
     }
@@ -281,7 +300,8 @@ struct ContentView: View {
         } catch {
             print("Chat error:", error)  // details for us in Xcode's console
             messages.append(ChatMessage(fromUser: false,
-                text: "Sorry, I can't reach my brain right now. Please try again in a moment.",
+                text: tr("Sorry, I can't reach my brain right now. Please try again in a moment.",
+                         "抱歉，我现在连不上网络。请稍后再试一次。"),
                 isError: true))
             return nil
         }
@@ -292,7 +312,8 @@ struct ContentView: View {
         Task {
             guard await recorder.askPermission() else {
                 messages.append(ChatMessage(fromUser: false,
-                    text: "I need the microphone to hear you. You can allow it in Settings → Coco.",
+                    text: tr("I need the microphone to hear you. You can allow it in Settings → Coco.",
+                             "我需要麦克风才能听到您。请在手机的「设置 → Coco」里打开麦克风。"),
                     isError: true))
                 return
             }
@@ -309,7 +330,8 @@ struct ContentView: View {
                 if heard == .silent {
                     // nobody talked for a while: stop, so the mic isn't on forever
                     messages.append(ChatMessage(fromUser: false,
-                        text: "I'll be right here. Tap me whenever you want to talk.",
+                        text: tr("I'll be right here. Tap me whenever you want to talk.",
+                                 "我一直都在。想聊天的时候，点一下熊猫就好。"),
                         isError: true))
                     break
                 }
@@ -323,7 +345,8 @@ struct ContentView: View {
                 do { heardText = try await ChatService.transcribe(clip) } catch {
                     print("Transcribe error:", error)
                     messages.append(ChatMessage(fromUser: false,
-                        text: "Sorry, I couldn't hear that properly. Please try again.", isError: true))
+                        text: tr("Sorry, I couldn't hear that properly. Please try again.",
+                                 "抱歉，我没听清楚。请再说一遍。"), isError: true))
                     break
                 }
                 let speaker = await who
@@ -416,6 +439,7 @@ struct RoundButton: View {
 // a single speech bubble: user on the right, Coco on the left
 struct Bubble: View {
     let message: ChatMessage
+    @AppStorage(ChatService.languageKey) private var language = "en"   // redraw the label on a switch
 
     // small grey "🎙 you · 0.82" under voice messages. For testing the voiceprint; false = hidden
     static let showSpeakerLabel = true
@@ -453,9 +477,9 @@ struct Bubble: View {
         guard let speaker = message.speaker else { return nil }   // typed / Coco: no label
         let score = message.score.map { String(format: " · %.2f", $0) } ?? ""
         switch speaker {
-        case "user":  return "🎙 you" + score
-        case "other": return "🎙 someone else" + score
-        default:      return "🎙 not checked"    // no fingerprint yet, too short, ...
+        case "user":  return tr("🎙 you", "🎙 您") + score
+        case "other": return tr("🎙 someone else", "🎙 别人") + score
+        default:      return tr("🎙 not checked", "🎙 未识别")    // no fingerprint yet, too short, ...
         }
     }
 }
