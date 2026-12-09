@@ -34,8 +34,14 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
   where speech-to-text runs for China.
 - Next topic: meeting real users (feedback priority 1) and what goes into the 11 Dec update.
 
-**Later the same day: new direction (from watching my grandparents)**
-- **Found (one family, to check in the interviews):**
+**Later the same day: new direction (from talking to family and neighbours)**
+- **Talked to 10 people (4 households, before 9 Dec):** 7 older adults: my grandparents (couple), my grandma's
+  sister + her husband (couple), our neighbours (older couple, same age as my grandparents), my aunt's husband's
+  mother (lives alone, her family lives in another country); 3 adult children: my parents, my aunt.
+- **Who said what:** the ads problem came up with **everyone**. My grandparents: forgetting things. My aunt's
+  family: very worried about their mother, can't keep track of her health, and with the **time difference**
+  they hardly talk to her.
+- **Found:**
   1. Ads and scams: they can't tell if an ad is real; ads trick them into installing apps that keep popping up
      ads/links; the family deletes them every month, some don't even show on the home screen (likely Android).
   2. Forgetting: medical conditions, next week's plans, appointments, the pot on the stove (burnt).
@@ -55,7 +61,9 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
   blocking installs = Screen Time / Family Link / elder mode (长辈模式), set up by the children.
   The how-tos may not need GBrain (a simple list per family might do), check later.
 - Simple interview questions: `docs/interviews/questionnaire.md` (8 for parents, 6 for children).
-- Open: what phone the grandparents use (app is iPhone-only); which problem bothers them most (= the Chinese use case).
+- Family abroad + time difference (aunt's family) = strong case for the family link: Coco can pass on messages
+  that wait until the child is awake, and tell them (with the mother's OK) how she is doing.
+- Open: what phone the older adults use (app is iPhone-only); which problem to test in Chinese.
 
 ---
 
