@@ -8,11 +8,29 @@ Public repo: no personal data here.
 | When | What | Status |
 |---|---|---|
 | by 15 Nov | Basic question-answering agent (text + voice chat) | ✅ done |
-| Nov – Dec | Voiceprint (added 16 Nov) ✅ (on the phone since 8 Dec), weather ✅ (23 Nov), clock ✅ (24 Nov). **New from 9 Dec:** one app with parent/family modes, family-taught how-tos, reminders, family link (+ memory). Apple Music / web search later. | 🟡 in progress |
+| Nov – Dec | Voiceprint (added 16 Nov) ✅ (on the phone since 8 Dec), weather ✅ (23 Nov), clock ✅ (24 Nov), Chinese ✅ (9 Dec). **New from 9 Dec:** one app with parent/family modes, family-taught how-tos, reminders, family link + own memory on the phone (no GBrain). Apple Music / web search later. | 🟡 in progress |
 | mid Dec + Christmas | Tasks: base (tools work?), long-term memory (memory works?), hallucination ("broken twins" of base tasks). First run = baseline, improve via conversation logs. | ⬜ |
 | January | Advanced: scam detection, email, Family liaison, China/Germany pairs (WeChat/WhatsApp, Bilibili/YouTube, Baidu/Google Maps). Then their tasks. | ⬜ |
 
 Marketing/business plan (first market, interviews, trust model): separate, not planned yet.
+
+---
+
+## 2026-12-09 (long-term memory: own memory on the phone, no GBrain)
+**Decided:**
+- **No GBrain.** It was chosen for a general companion that remembers everything about one person; the new
+  direction (family teaches Coco) needs simple, structured memory. Replaces the 24 Nov decision (one GBrain on the server).
+- **Our own memory, on the phone** (privacy, same idea as the voiceprint). Two kinds:
+  1. **Personal memory** (what the parent tells Coco): only on the parent's phone, private.
+  2. **Family knowledge** (how-tos, pills, food rules, reminders): written by the child in family mode, has to
+     travel to the parent's phone. Suggested (not final): demo = both modes on one phone; later our server as a
+     "mailbox" that deletes it right after delivery, or Apple iCloud sharing (CloudKit, iPhone only).
+- Tech: local database (SwiftData), look-up by topic, no vector search for now.
+
+**Found (limits, = the feedback's open question about memory on the device):**
+- To use a memory, it goes with the message to OpenAI (processed there, not stored by us).
+- Lost phone = lost memory unless in the iPhone backup (family knowledge can be sent again); no second device.
+- What the child sees: personal memory stays private by design.
 
 ---
 

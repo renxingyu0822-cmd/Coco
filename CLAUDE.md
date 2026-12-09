@@ -83,11 +83,16 @@ not Apple's on-device speech.
 - **Data flow:** voice + chat text go to **OpenAI** (through our server, not kept); the voice fingerprint stays **only on the phone**.
 - **About you** (name, she/he/they, town): Settings → About you, saved on the phone, sent with each `/chat`.
   Town = default place for the weather. Moves to the server-side profile when long-term memory exists.
-- **Memory (Nov/Dec):** try open-source GBrain first, custom memory module as fallback.
-  Four memory types: personal profile, recent events, health info (separate + protected), short-term reminders.
-  Memory is **always on** (no switch to turn it off). Only what the real user said is saved (voiceprint).
-  **24 Nov:** for the sample, ONE GBrain on the online server (single user, not tried yet). Later for real users:
-  one separate store per user on the server (needs a user ID first). Research notes: DIARY 24 Nov.
+- **Memory (changed 9 Dec): our own memory, ON THE PHONE, no GBrain** (GBrain fit a general companion; the new
+  direction needs simple, structured memory). Two kinds:
+  1. **Personal memory** (what the parent tells Coco): only on the parent's phone, private, nobody else sees it.
+     Only what the real user said is saved (voiceprint). Always on (no off switch).
+  2. **Family knowledge** (how-tos, pills, food rules, reminders): written by the child in family mode, needed on
+     the parent's phone. How it travels (suggested, not final): demo = both modes on one phone; later our server as
+     a "mailbox" that deletes it right after delivery (or Apple iCloud sharing).
+  Local database on the phone (SwiftData); Coco looks things up by topic (no vector search for now).
+  Limits: to use a memory it goes along with the message to OpenAI (not stored by us); lost phone = lost memory
+  unless in the iPhone backup; no second device. Health info stays separate + protected, only for reminders.
 - **Evaluation (Dec):** adapted from CAR-bench (the student version is at
   github.com/renxingyu0822-cmd/Car_Bench_Jet2Holiday): simulated older user + Coco + evaluator, rule-based + LLM-judge
   checks, each task run k=3 times (Pass^3 / Pass@3). Task types: base, long-term memory, hallucination.
