@@ -3,7 +3,7 @@
 //  Coco
 //
 //  The ⚙️ screen (top right on the chat screen).
-//  About you (name, she/he/they, town), which server Coco talks to (online / my Mac),
+//  Language (English / 中文), about you (name, she/he/they, town), which server Coco talks to (online / my Mac),
 //  and the voice fingerprint (VoiceprintView). All saved on the phone.
 //
 
@@ -15,6 +15,7 @@ struct SettingsView: View {
     @AppStorage(ChatService.userNameKey) private var userName = ""
     @AppStorage(ChatService.userPronounsKey) private var userPronouns = ""
     @AppStorage(ChatService.userTownKey) private var userTown = ""
+    @AppStorage(ChatService.languageKey) private var language = "en"
     @Environment(\.dismiss) private var dismiss
 
     enum Status { case checking, ok, unreachable }
@@ -23,6 +24,18 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Picker("Language", selection: $language) {
+                        Text("English").tag("en")
+                        Text("中文").tag("zh")
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text("Language")
+                } footer: {
+                    Text("What Coco listens for and speaks. 中文 = Mandarin.")
+                }
+
                 Section {
                     LabeledContent("Your name") {
                         TextField("e.g. Margaret, Oma", text: $userName)

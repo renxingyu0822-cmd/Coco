@@ -12,7 +12,7 @@
 # (VOICE_INSTRUCTIONS). Which voice: OPENAI_TTS_VOICE in .env.
 # ─────────────────────────────────────────────────────────────
 
-from fastapi import APIRouter, File, HTTPException, Response, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
 from .prompt import VOICE_INSTRUCTIONS
@@ -55,7 +55,7 @@ def speak(req: SpeakRequest):
 # Who is talking is checked ON THE PHONE (ios/Coco/Voiceprint.swift) since 8 Dec:
 # the server does no voice recognition and keeps nothing (voice = biometric data).
 @router.post("/transcribe")
-def transcribe(audio: UploadFile = File(...)):
+def transcribe(audio: UploadFile = File(...), language: str | None = Form(None)):
     data = audio.file.read()
     if not data:
         raise HTTPException(400, "empty recording")
@@ -65,7 +65,8 @@ def transcribe(audio: UploadFile = File(...)):
             model=STT_MODEL,
             # OpenAI wants (filename, bytes, type); the name's ending tells it the format (.wav / .m4a)
             file=(audio.filename or "recording.wav", data, audio.content_type or "audio/wav"),
-            language=STT_LANGUAGE,  # "en": don't guess the language (see settings.py)
+            # tell it the language, don't let it guess: "en" / "zh" from the app, else the default
+            language=language if language in ("en", "zh") else STT_LANGUAGE,
         )
     except Exception as e:
         print("OpenAI transcribe error:", e)

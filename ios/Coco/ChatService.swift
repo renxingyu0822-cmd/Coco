@@ -58,12 +58,15 @@ enum ChatService {
         let user_pronouns: String?
         let user_town: String?
         let user_timezone: String     // the phone's time zone ("Europe/Berlin"): Coco has no clock
+        let language: String          // "en" / "zh": what Coco hears and speaks (Settings)
     }
 
     // names of the saved settings (SettingsView uses the same)
     static let userNameKey = "userName"
     static let userPronounsKey = "userPronouns"   // "" = just my name, or "she/her", "he/him", "they/them"
     static let userTownKey = "userTown"           // where the user lives (weather without a place)
+    static let languageKey = "language"           // "en" = English, "zh" = Mandarin Chinese
+    static var language: String { UserDefaults.standard.string(forKey: languageKey) ?? "en" }
     // reply = Coco's words; cards = pictures from tools (e.g. weather). Unknown card types are skipped
     struct Reply: Decodable {
         let reply: String
@@ -101,7 +104,8 @@ enum ChatService {
             user_name: name.isEmpty ? nil : name,
             user_pronouns: pronouns.isEmpty ? nil : pronouns,
             user_town: town.isEmpty ? nil : town,
-            user_timezone: TimeZone.current.identifier
+            user_timezone: TimeZone.current.identifier,
+            language: language
         )
         req.httpBody = try JSONEncoder().encode(body)
 
@@ -129,11 +133,15 @@ enum ChatService {
 
     // upload files as a "form with files" (multipart), like a file upload on a website.
     // the boundary is just a unique separator line between the parts.
-    private static func attach(_ files: [URL], field: String, type: String, to req: inout URLRequest) throws {
+    private static func attach(_ files: [URL], field: String, type: String,
+                               fields: [String: String] = [:], to req: inout URLRequest) throws {
         let boundary = "coco-\(UUID().uuidString)"
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
 
         var body = Data()
+        for (name, value) in fields {   // plain text parts, e.g. language=zh
+            body.append("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n".data(using: .utf8)!)
+        }
         for file in files {
             body.append("--\(boundary)\r\n".data(using: .utf8)!)
             body.append("Content-Disposition: form-data; name=\"\(field)\"; filename=\"\(file.lastPathComponent)\"\r\n".data(using: .utf8)!)
@@ -155,7 +163,7 @@ enum ChatService {
 
     static func transcribe(_ fileURL: URL) async throws -> Transcript {
         var req = post("transcribe")
-        try attach([fileURL], field: "audio", type: "audio/wav", to: &req)
+        try attach([fileURL], field: "audio", type: "audio/wav", fields: ["language": language], to: &req)
 
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else {

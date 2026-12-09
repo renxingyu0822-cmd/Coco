@@ -29,7 +29,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from . import tools                 # things Coco can do / look up (tools/)
-from .prompt import SYSTEM_PROMPT
+from .prompt import LANGUAGE_NOTES, SYSTEM_PROMPT
 from .settings import MODEL, client
 
 # a "router" = a small group of endpoints; main.py plugs it into the server
@@ -78,6 +78,7 @@ class ChatRequest(BaseModel):   # what the app sends
     user_pronouns: str | None = None   # "she/her", "he/him", "they/them", or none = just the name
     user_town: str | None = None       # where the user lives (for "what's the weather?" without a place)
     user_timezone: str | None = None   # the phone's time zone, e.g. "Europe/Berlin" (Coco has no clock)
+    language: str | None = None        # "en" (default) or "zh" (Mandarin), from Settings
 
 
 PRONOUNS = {"she/her", "he/him", "they/them"}   # anything else is ignored
@@ -118,6 +119,16 @@ class ChatReply(BaseModel):     # what we send back
     cards: list[dict] = []     # pictures for the app, e.g. {"type": "weather", ...} (tools/__init__.py)
 
 
+# which number to call in an emergency, from the phone's time zone (the model mixed it up on its own)
+CHINA_TIMEZONES = {"Asia/Shanghai", "Asia/Chongqing", "Asia/Harbin", "Asia/Urumqi", "PRC"}
+
+
+def _emergency_line(tz: str | None) -> str:
+    if tz in CHINA_TIMEZONES:
+        return "\n\nEmergency number: 120 (ambulance), 110 (police)."
+    return "\n\nEmergency number: 112."
+
+
 # ── the endpoint ──
 @router.post("/chat", response_model=ChatReply)
 def chat(req: ChatRequest):
@@ -129,7 +140,8 @@ def chat(req: ChatRequest):
     if not history:
         raise HTTPException(400, "no messages")   # 400 = "your request is wrong"
 
-    system = SYSTEM_PROMPT + _about_user(req) + tools.clock.now_line(req.user_timezone)
+    lang_note = _emergency_line(req.user_timezone) + LANGUAGE_NOTES.get(req.language or "en", LANGUAGE_NOTES["en"])   # unknown -> English
+    system = SYSTEM_PROMPT + _about_user(req) + tools.clock.now_line(req.user_timezone) + lang_note
     messages = [{"role": "system", "content": system}, *history]
 
     # the tool loop: ask OpenAI; if the model wants a tool (e.g. get_weather), run it,
