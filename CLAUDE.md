@@ -84,15 +84,24 @@ not Apple's on-device speech.
 - **About you** (name, she/he/they, town): Settings → About you, saved on the phone, sent with each `/chat`.
   Town = default place for the weather. Moves to the server-side profile when long-term memory exists.
 - **Memory (changed 9 Dec): our own memory, ON THE PHONE, no GBrain** (GBrain fit a general companion; the new
-  direction needs simple, structured memory). Two kinds:
-  1. **Personal memory** (what the parent tells Coco): only on the parent's phone, private, nobody else sees it.
-     Only what the real user said is saved (voiceprint). Always on (no off switch).
-  2. **Family knowledge** (how-tos, pills, food rules, reminders): written by the child in family mode, needed on
-     the parent's phone. How it travels (suggested, not final): demo = both modes on one phone; later our server as
-     a "mailbox" that deletes it right after delivery (or Apple iCloud sharing).
-  Local database on the phone (SwiftData); Coco looks things up by topic (no vector search for now).
-  Limits: to use a memory it goes along with the message to OpenAI (not stored by us); lost phone = lost memory
-  unless in the iPhone backup; no second device. Health info stays separate + protected, only for reminders.
+  direction needs simple, structured memory). Design (9 Dec, ideas reused from engineers building an in-car assistant):
+  - **Layers:** 1. *current task* (the chat so far: "that one", which step of a how-to we're on);
+    2. *temporary* ("grandson visits Sunday", doctor Tuesday): **expires by itself** after the date;
+    3. *long-term personal* (family members, food likes, routines): only on the parent's phone, private;
+    4. *family knowledge* (how-tos, pills, food rules, reminders): written by the child in family mode, needed on
+       the parent's phone. How it travels (suggested, not final): demo = both modes on one phone; later our server
+       as a "mailbox" that deletes it after delivery (or Apple iCloud sharing).
+  - **Extraction:** after a chat Coco pulls out the facts worth keeping, one record each:
+    content, category, confidence, source (parent said / family taught), created, expires.
+    Only what the real user said is saved (voiceprint).
+  - **Short-term:** send only the last ~10 messages + the relevant memories (not the whole chat).
+  - **Privacy controls:** view / change / delete by voice ("What do you remember about me?", "Forget that") and in
+    Settings; temporary memories expire; ask before saving only for sensitive things (health); all on the device.
+  - **Open:** memory on/off switch. Before: "always on, no switch" (Nov). Options: keep, switch for personal memory
+    only (family knowledge stays), or a full switch.
+  - Tech: local database (SwiftData), look-up by topic (no vector search for now).
+  - Limits: to use a memory it goes along with the message to OpenAI (not stored by us); lost phone = lost memory
+    unless in the iPhone backup; no second device. Health info stays separate + protected, only for reminders.
 - **Evaluation (Dec):** adapted from CAR-bench (the student version is at
   github.com/renxingyu0822-cmd/Car_Bench_Jet2Holiday): simulated older user + Coco + evaluator, rule-based + LLM-judge
   checks, each task run k=3 times (Pass^3 / Pass@3). Task types: base, long-term memory, hallucination.

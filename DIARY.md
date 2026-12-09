@@ -16,6 +16,30 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-09 (memory design, ideas from an in-car assistant team)
+**Found:** engineers who build long-term memory for an in-car AI assistant shared their design (diagram + notes):
+- three layers: current task (understand "that one", "the second home"), temporary info that expires (phone number,
+  parking spot, to-dos), long-term preferences the user agreed to (places, food, music, family members);
+- facts extracted from the conversations, stored with confidence, content, similarity score, user ID, created time;
+- rolling short-term memory of the last 10 messages; users can switch long-term memory off;
+- several users told apart by account / voiceprint; privacy: confirm before saving, temporary info expires,
+  view/change/delete, sensitive fields on the device or anonymised before the cloud.
+
+**Decided (reuse for Coco, details in CLAUDE.md):**
+- Layers: current task (incl. which how-to step we're on), temporary (expires after the date, links to reminders),
+  long-term personal (parent's phone only), + our own layer **family knowledge** (from the child).
+- Record fields: content, category, confidence, source (parent said / family taught), created, expires.
+  No user ID (one person per phone); similarity is computed when searching, not stored.
+- Last ~10 messages + relevant memories per request (now the app sends the whole chat).
+- Voiceprint decides what's saved (we have it already).
+- Privacy: view / change / delete by voice and in Settings; temporary memories expire; ask before saving only for
+  health (asking every time would annoy older users).
+
+**Open:** memory switch: theirs can be switched off, ours was "always on, no switch" (Nov). Keep / switch for
+personal memory only / full switch?
+
+---
+
 ## 2026-12-09 (long-term memory: own memory on the phone, no GBrain)
 **Decided:**
 - **No GBrain.** It was chosen for a general companion that remembers everything about one person; the new
