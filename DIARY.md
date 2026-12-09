@@ -8,7 +8,7 @@ Public repo: no personal data here.
 | When | What | Status |
 |---|---|---|
 | by 15 Nov | Basic question-answering agent (text + voice chat) | ✅ done |
-| Nov – Dec | Voiceprint (added 16 Nov, before memory) ✅ + long-term memory + basic tools for China and Germany: calendar, reminders, weather ✅ (23 Nov), clock/time ✅ (24 Nov), Apple Music, web search | 🟡 in progress |
+| Nov – Dec | Voiceprint (added 16 Nov) ✅ (on the phone since 8 Dec), weather ✅ (23 Nov), clock ✅ (24 Nov). **New from 9 Dec:** one app with parent/family modes, family-taught how-tos, reminders, family link (+ memory). Apple Music / web search later. | 🟡 in progress |
 | mid Dec + Christmas | Tasks: base (tools work?), long-term memory (memory works?), hallucination ("broken twins" of base tasks). First run = baseline, improve via conversation logs. | ⬜ |
 | January | Advanced: scam detection, email, Family liaison, China/Germany pairs (WeChat/WhatsApp, Bilibili/YouTube, Baidu/Google Maps). Then their tasks. | ⬜ |
 
@@ -33,6 +33,29 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 - **Voiceprint privacy (27 Nov feedback) counts as solved** for now. Open side points: privacy notice,
   where speech-to-text runs for China.
 - Next topic: meeting real users (feedback priority 1) and what goes into the 11 Dec update.
+
+**Later the same day: new direction (from watching my grandparents)**
+- **Found (one family, to check in the interviews):**
+  1. Ads and scams: they can't tell if an ad is real; ads trick them into installing apps that keep popping up
+     ads/links; the family deletes them every month, some don't even show on the home screen (likely Android).
+  2. Forgetting: medical conditions, next week's plans, appointments, the pot on the stove (burnt).
+  3. Devices: TV, hot-water machine... The family taught them, but they forget right away. Same for which
+     medicines to take and which food is OK.
+  4. They don't want to bother their children (不想麻烦子女): scams, health problems and loneliness stay hidden.
+- **Decided:**
+  - Core idea: *the family teaches Coco once, Coco helps the parent every day.* Coco never gets tired of being asked.
+  - **One app, two modes:** parent mode + family mode, **one family account with two roles**. Shared: how-tos,
+    reminders, messages passed on with the parent's OK. Private: the parent's chats + voiceprint (server enforces it).
+    Demo: one fixed family.
+  - New priorities: 1. family-taught how-tos (Coco interviews the child, then walks the parent through it step by
+    step by voice); 2. reminders (children can set them too); 3. family link (Coco nudges towards the family, passes
+    messages, never secretly). Apple Music / web search move down. Scam guard (now incl. ads/apps) stays January.
+  - Food/medicine: Coco only repeats what the family/doctor said (keeps the "no health advice" rule).
+- **Found (limits):** Coco can't press TV buttons, see other apps' ads or delete apps (phones block that);
+  blocking installs = Screen Time / Family Link / elder mode (长辈模式), set up by the children.
+  The how-tos may not need GBrain (a simple list per family might do), check later.
+- Simple interview questions: `docs/interviews/questionnaire.md` (8 for parents, 6 for children).
+- Open: what phone the grandparents use (app is iPhone-only); which problem bothers them most (= the Chinese use case).
 
 ---
 

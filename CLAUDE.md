@@ -14,14 +14,25 @@ Course theme: "AI for Good" — build an AI-driven startup with coding agents.
 
 - **Users:** older adults living on their own.
 - **Paying customers:** their adult children (family plan).
-- **Front-office agents** (talk to the older person), in priority order:
-  1. Companion with long-term memory
-  2. Basic tools: reminders (medication, appointments, "pot on the stove"), calendar, weather, music (Apple Music), web search
-  3. Voice version (done early, Nov)
-  4. Advanced, January (need skills): scam guard, Mail helper, Family liaison, and the **country-specific pairs**:
-     messaging (WeChat / WhatsApp), video (Bilibili / YouTube), maps (Baidu Maps / Google Maps)
-  (Changed 8 Nov: scam guard moved from core to January because it's harder to build.
-  Changed 9 Nov: web search is a basic tool, Family liaison moved to January.)
+- **Core idea (decided 9 Dec, from watching my grandparents):** *the family teaches Coco once, Coco helps the
+  parent every day.* Each family has different devices, medicines and food rules, and older parents forget what
+  they were taught and don't want to bother their children (不想麻烦子女). Coco never gets tired of being asked.
+- **One app, two modes (decided 9 Dec):** **parent mode** (the older person) and **family mode** (the children),
+  one **family account with two roles**. Shared: how-tos, reminders, messages Coco passes on with the parent's OK.
+  Private to the parent: their chats with Coco + voiceprint (on their phone). The server enforces this.
+  Demo: one fixed family; later a pairing code. Maybe two separate apps / a web page for the children later.
+- **Front-office agents**, in priority order (changed 9 Dec):
+  1. **Family-taught how-tos:** in family mode Coco interviews the child (devices, steps, medicines, food rules);
+     in parent mode "I want to watch TV" -> Coco walks them through it step by step by voice (Coco can't press
+     buttons itself). Food/medicine: Coco only repeats what the family/doctor said, never its own advice.
+  2. **Reminders** (medication, appointments, "pot on the stove"), the children can set them too.
+  3. **Family link** (was "Family liaison", moved forward from January): Coco nudges the parent towards their family
+     and passes messages ("Shall I tell your son you'd like a call?"), never secretly; emergencies -> family / 112.
+  Kept: companion chat with long-term memory, voice (done), weather + clock (done).
+  Lower now: Apple Music, web search, calendar. January: scam guard (incl. tricky ads / unwanted apps), Mail helper,
+  country-specific pairs: messaging (WeChat / WhatsApp), video (Bilibili / YouTube), maps (Baidu Maps / Google Maps).
+  (History: 8 Nov scam guard moved to January; 9 Nov web search basic, Family liaison to January;
+  9 Dec new order above.)
 - **Tool rule (decided 8 Nov):** tools built this year must work the same in **China and Germany**
   (calendar, reminders, Apple Music are built into the iPhone; weather and web search via services that cover both).
   Country-specific tools come in January, as pairs (China / Germany).
@@ -45,9 +56,9 @@ not Apple's on-device speech.
 | When | What |
 |---|---|
 | by 15 Nov | Basic question-answering agent (text + voice chat — done) |
-| rest of Nov + Dec | Basic tools that work in both China and Germany (calendar, weather, Apple Music, reminders, web search) + long-term memory |
+| rest of Nov + Dec | Weather + clock (done), voiceprint (done). **From 9 Dec:** parent/family modes, family-taught how-tos, reminders, family link (+ the memory they need). Apple Music / web search later. |
 | mid Dec + Christmas break | Design + run tasks: **base** (do the tools work?), **long-term memory** (does memory work?), **hallucination** (as "broken twins" of base tasks, e.g. weather tool down; plus no-tool ones like medical advice). Improve the score by reading the conversation logs. |
-| January (if memory works) | Advanced features that need skills: scam detection, email, Family liaison, and the China/Germany pairs (WeChat/WhatsApp, Bilibili/YouTube, Baidu/Google Maps). Then their tasks, improve the score again. |
+| January (if memory works) | Advanced features that need skills: scam detection, email, and the China/Germany pairs (WeChat/WhatsApp, Bilibili/YouTube, Baidu/Google Maps). Then their tasks, improve the score again. |
 
 ## Decisions so far
 - **Language / market:** English first, Germany as first market. (Instructors flagged that few older adults in Germany
