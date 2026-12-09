@@ -84,21 +84,41 @@
   \vspace*{0.1cm}
   \begin{tikzpicture}
     \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.3cm}{%
-      \textbf{1.\ Meet the users, pick one use case}\par\vspace{0.6em}\small
-      \done talked to 10 people (7 older adults, 3 children)\par\vspace{3pt}
-      \done Coco tried on my grandparents' phone\par\vspace{3pt}
-      \done whole app + Coco in Chinese\par\vspace{3pt}
-      \open one use case, end to end: next}};
-    \node[card,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.3cm}{%
-      \textbf{2.\ Voice fingerprint = biometric data}\par\vspace{0.6em}\small
+      \textbf{Voice fingerprint = biometric data}\par\vspace{0.6em}\small
       \done explicit consent before setup\par\vspace{3pt}
       \done now only on the phone, never on our server\par\vspace{3pt}
       \done visitors' voices are never kept\par\vspace{3pt}
       \open tests with older and hoarse voices: next}};
+    \node[card,dark,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.3cm}{%
+      \textbf{Meet the users, pick one use case}\par\vspace{0.6em}\small
+      \done talked to 10 people (7 older adults, 3 children)\par\vspace{3pt}
+      \done Coco tried on my grandparents' phone\par\vspace{3pt}
+      \done whole app + Coco in Chinese\par\vspace{3pt}
+      \open one use case, end to end: next}};
   \end{tikzpicture}
 \end{frame}
 
-% ───────────────────────── 3. who I talked to ─────────────────────────
+% ───────────────────────── 3. voiceprint ─────────────────────────
+\begin{frame}[t]{Voice fingerprint: now only on the phone}
+  \vspace*{-0.1cm}
+  \begin{tikzpicture}
+    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.6cm}{%
+      \textbf{Done}\par\vspace{0.5em}\small
+      \bul{the check runs on the iPhone (Core ML, 40 MB)}
+      \bul{fingerprint never leaves the phone, not even to iCloud}
+      \bul{``I agree'' switch before setup; delete any time}
+      \bul{the server only learns ``user'' or ``someone else''}}};
+    \node[card,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.6cm}{%
+      \textbf{Fails safe}\par\vspace{0.5em}\small
+      \bul{wrongly ``someone else'': Coco still answers, just keeps private things private}
+      \bul{emergencies count, whoever says it}\par\vspace{0.6em}
+      \textbf{\normalsize Still open}\par\vspace{0.5em}
+      \bul{tests with older, hoarse and similar family voices}
+      \bul{speech-to-text still at OpenAI}}};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 4. who I talked to ─────────────────────────
 \begin{frame}[t]{I talked to 10 people in 4 households}
   \vspace*{-0.1cm}
   \begin{tikzpicture}[hh/.style={card,text width=2.75cm,inner sep=6pt,font=\small}]
@@ -113,7 +133,7 @@
   \end{tikzpicture}
 \end{frame}
 
-% ───────────────────────── 4. what they told me ─────────────────────────
+% ───────────────────────── 5. what they told me ─────────────────────────
 \begin{frame}[t]{What they told me}
   \vspace*{-0.1cm}
   \begin{tikzpicture}[p/.style={card,text width=6.0cm,inner sep=6pt,font=\small}]
@@ -130,7 +150,7 @@
   \end{tikzpicture}
 \end{frame}
 
-% ───────────────────────── 5. the real reason ─────────────────────────
+% ───────────────────────── 6. the real reason ─────────────────────────
 \begin{frame}[t]{The real problem: ``my children are busy''}
   \vspace*{-0.1cm}
   \begin{columns}[T,onlytextwidth]
@@ -155,7 +175,7 @@
   \end{columns}
 \end{frame}
 
-% ───────────────────────── 6. first real test ─────────────────────────
+% ───────────────────────── 7. first real test ─────────────────────────
 \begin{frame}[t]{First real test: Coco on my grandparents' phone}
   \vspace*{-0.1cm}
   \begin{tikzpicture}[arr/.style={-{Stealth[length=2.5mm]},very thick,soft}]
@@ -177,7 +197,7 @@
   \end{tikzpicture}
 \end{frame}
 
-% ───────────────────────── 7. new direction ─────────────────────────
+% ───────────────────────── 8. new direction ─────────────────────────
 \begin{frame}[t]{New direction: the family teaches Coco once}
   \vspace*{-0.2cm}
   {\small \emph{The family teaches Coco once, Coco helps the parent every day, and never gets tired of being asked.}}\par\vspace{0.6em}
@@ -196,26 +216,6 @@
   \begin{tikzpicture}
     \node[card,text width=6.0cm,inner sep=6pt] at (0,0) {\small\textbf{The child sees:} how-tos, reminders, messages the parent agreed to, emergencies.};
     \node[card,text width=6.0cm,inner sep=6pt] at (7.25,0) {\small\textbf{Stays private:} the parent's chats with Coco, the voice fingerprint.};
-  \end{tikzpicture}
-\end{frame}
-
-% ───────────────────────── 8. voiceprint ─────────────────────────
-\begin{frame}[t]{Voice fingerprint: now only on the phone}
-  \vspace*{-0.1cm}
-  \begin{tikzpicture}
-    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.6cm}{%
-      \textbf{Done}\par\vspace{0.5em}\small
-      \bul{the check runs on the iPhone (Core ML, 40 MB)}
-      \bul{fingerprint never leaves the phone, not even to iCloud}
-      \bul{``I agree'' switch before setup; delete any time}
-      \bul{the server only learns ``user'' or ``someone else''}}};
-    \node[card,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.6cm}{%
-      \textbf{Fails safe}\par\vspace{0.5em}\small
-      \bul{wrongly ``someone else'': Coco still answers, just keeps private things private}
-      \bul{emergencies count, whoever says it}\par\vspace{0.6em}
-      \textbf{\normalsize Still open}\par\vspace{0.5em}
-      \bul{tests with older, hoarse and similar family voices}
-      \bul{speech-to-text still at OpenAI}}};
   \end{tikzpicture}
 \end{frame}
 
