@@ -130,16 +130,16 @@
 \begin{frame}[t]{What they told me}
   \vspace*{-0.1cm}
   \begin{tikzpicture}[p/.style={card,text width=6.0cm,inner sep=6pt,font=\small}]
-    \node[p,dark] (a) at (0,0) {\textbf{Ads and fraud}\hfill\textbf{everyone}\par\footnotesize
-      can't tell if an ad is real; ads trick them into apps that keep popping up. The family deletes them every month.};
-    \node[p,below=0.2cm of a.south west,anchor=north west] (b) {\textbf{Forgetting}\par\footnotesize
-      appointments, medical conditions, next week's plans, the pot on the stove (burnt).};
-    \node[p,below=0.2cm of b.south west,anchor=north west] {\textbf{Forgetting what the family taught}\par\footnotesize
-      how the TV or the hot-water machine works, which medicine, which food is OK. Every family is different.};
-    \node[p] (d) at (7.25,0) {\textbf{``They're busy''}\par\footnotesize
+    \node[p,dark,text width=13.25cm] (top) at (0,0) {\textbf{\large ``They're busy''}\par\vspace{0.2em}\small
       they don't want to bother their children (\zh{不想麻烦子女}), so problems stay hidden.};
-    \node[p,below=0.2cm of d.south west,anchor=north west] {\textbf{Distance and time zones}\par\footnotesize
-      my aunt's family lives abroad: they can't follow their mother's health and hardly talk.};
+    \node[p,anchor=north west] (a) at ([yshift=-0.25cm]top.south west) {\topbox{6.0cm}{1.55cm}{\textbf{Forgetting}\par\footnotesize
+      appointments, medical conditions, next week's plans, the pot on the stove (burnt).}};
+    \node[p,anchor=north west] (b) at ([xshift=7.25cm]a.north west) {\topbox{6.0cm}{1.55cm}{\textbf{Forgetting what the family taught}\par\footnotesize
+      how the TV or the hot-water machine works, which medicine, which food is OK.}};
+    \node[p,anchor=north west] (c) at ([yshift=-0.25cm]a.south west) {\topbox{6.0cm}{1.55cm}{\textbf{Distance and time zones}\par\footnotesize
+      my aunt's family lives abroad: they can't follow their mother's health and hardly talk.}};
+    \node[p,anchor=north west] at ([xshift=7.25cm]c.north west) {\topbox{6.0cm}{1.55cm}{\textbf{Ads and fraud}\par\footnotesize
+      can't tell if an ad is real; ads trick them into apps that keep popping up.}};
   \end{tikzpicture}
 \end{frame}
 
