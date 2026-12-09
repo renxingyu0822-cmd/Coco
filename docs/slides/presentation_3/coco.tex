@@ -158,17 +158,22 @@
 % ───────────────────────── 6. first real test ─────────────────────────
 \begin{frame}[t]{First real test: Coco on my grandparents' phone}
   \vspace*{-0.1cm}
-  \begin{tikzpicture}
-    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.2cm}{%
-      \textbf{What went wrong}\par\vspace{0.5em}\small
-      \bul{they spoke Mandarin, Coco only knew English}
-      \bul{which button? how do I start and stop talking? Too much to remember}}};
-    \node[card,dark,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.2cm}{%
-      \textbf{What I changed}\par\vspace{0.5em}\small
+  \begin{tikzpicture}[arr/.style={-{Stealth[length=2.5mm]},very thick,soft}]
+    \node[card,text width=3.7cm] at (0,0) {\topbox{3.7cm}{3.3cm}{%
+      \textbf{Before the test}\par\vspace{0.5em}\small
       \bul{whole app in Chinese: one button (EN / \zh{中}) switches every screen}
-      \bul{Coco listens, answers and speaks in simple Mandarin}
+      \bul{Coco listens, answers and speaks in simple Mandarin}}};
+    \node[card,text width=3.7cm] at (4.65,0) {\topbox{3.7cm}{3.3cm}{%
+      \textbf{What went wrong}\par\vspace{0.5em}\small
+      \bul{which button do I press?}
+      \bul{how do I start and stop talking?}
+      \bul{too much to remember}}};
+    \node[card,dark,text width=3.7cm] at (9.3,0) {\topbox{3.7cm}{3.3cm}{%
+      \textbf{What I changed}\par\vspace{0.5em}\small
       \bul{emergency number by country: 120 in China, not 112}
       \bul{\textbf{next:} open the app and just talk, no buttons}}};
+    \draw[arr] (4.27,-1.9) -- (4.63,-1.9);
+    \draw[arr] (8.92,-1.9) -- (9.28,-1.9);
   \end{tikzpicture}
 \end{frame}
 
