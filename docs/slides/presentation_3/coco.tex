@@ -223,21 +223,17 @@
 \end{frame}
 
 % ───────────────────────── 9. memory ─────────────────────────
-\begin{frame}[t]{Memory: our own, on the phone (no GBrain)}
-  \vspace*{-0.2cm}
-  {\small GBrain was built for a general companion. Our new direction needs simple, structured memory.}\par\vspace{0.6em}
-  \begin{tikzpicture}[l/.style={card,text width=2.75cm,inner sep=6pt,font=\small}]
-    \node[l] at (0,0)     {\topbox{2.75cm}{1.9cm}{\textbf{Right now}\par\footnotesize ``that one'', which step of the TV how-to}};
-    \node[l] at (3.35,0)  {\topbox{2.75cm}{1.9cm}{\textbf{Temporary}\par\footnotesize ``grandson visits Sunday''; deleted after the date}};
-    \node[l] at (6.7,0)   {\topbox{2.75cm}{1.9cm}{\textbf{About the parent}\par\footnotesize family, food, routines; private}};
-    \node[l,dark] at (10.05,0) {\topbox{2.75cm}{1.9cm}{\textbf{Family knowledge}\par\footnotesize how-tos, pills, food rules, from the child}};
-    \node[card,text width=12.75cm,inner sep=6pt,font=\small] (how) at (0,-2.55) {%
-      \textbf{How:} after a chat, Coco keeps the facts worth remembering (content, category, confidence, source, expiry).
-      Only the real user's words (voice fingerprint).};
-    \node[card,dark,text width=12.75cm,inner sep=6pt,font=\small] at ([yshift=-0.2cm]how.south west) {%
-      \textbf{Privacy:} stays on the phone $\cdot$ ``What do you remember about me?'' / ``Forget that'' $\cdot$ asks first for health things};
-  \end{tikzpicture}\par\vspace{0.3em}
-  \smallnote{Layers inspired by engineers who build memory for an in-car AI assistant.}
+\begin{frame}[t]{Memory: our own, on the phone}
+  \vspace*{0.1cm}
+  \begin{tikzpicture}[l/.style={card,text width=2.75cm,inner sep=7pt}]
+    \node[l] at (0,0)     {\topbox{2.75cm}{1.95cm}{\textbf{Right now}\par\vspace{0.3em}\small the current chat}};
+    \node[l] at (3.35,0)  {\topbox{2.75cm}{1.95cm}{\textbf{Temporary}\par\vspace{0.3em}\small deleted after the date}};
+    \node[l] at (6.7,0)   {\topbox{2.75cm}{1.95cm}{\textbf{About the parent}\par\vspace{0.3em}\small private}};
+    \node[l,dark] at (10.05,0) {\topbox{2.75cm}{1.95cm}{\textbf{From the family}\par\vspace{0.3em}\small how-tos, pills, food}};
+    \node[card,dark,text width=12.75cm,inner sep=8pt] at (0,-3.0) {%
+      \textbf{Privacy:} stays on the phone $\cdot$ ``Forget that'' $\cdot$ only the real user's words};
+  \end{tikzpicture}\par\vspace{0.8em}
+  \smallnote{No GBrain: built for a general companion. Layers inspired by engineers who build memory for an in-car AI assistant.}
 \end{frame}
 
 % ───────────────────────── 10. next two weeks ─────────────────────────
