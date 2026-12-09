@@ -1,0 +1,243 @@
+% Coco, third presentation (status update 3): the two priorities from the 27 Nov feedback
+% build: cd docs/slides/presentation_3 && xelatex coco.tex && xelatex coco.tex
+%   (xelatex, not pdflatex: for the few Chinese words, font PingFang SC from macOS)
+% same look as presentation_1/2 (black and white, grey cards, bar left of the titles, panda)
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\newfontfamily\zhfont{PingFang SC}
+\newcommand{\zh}[1]{{\zhfont #1}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta}
+
+% >>> set the date of the talk here <<<
+\newcommand{\talkdate}{11 December 2026}
+
+% images live in the app and app-pictures folders, no copies
+\graphicspath{{../../../ios/Coco/Assets.xcassets/panda-idle.imageset/}
+              {../../../ios/Coco/Assets.xcassets/panda-listening.imageset/}
+              {../../../ios/Coco/Assets.xcassets/panda-thinking.imageset/}
+              {../../../ios/Coco/Assets.xcassets/panda-talking.imageset/}
+              {../../app-pictures/}}
+
+% black and white + the app's soft grey cards
+\definecolor{card}{gray}{0.945}
+\definecolor{soft}{gray}{0.42}
+\definecolor{accent}{gray}{0.45} % highlight cards
+
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize items}{\textbullet}
+
+% title with a thick bar on its left
+\setbeamertemplate{frametitle}{%
+  \vskip0.5cm{\usebeamerfont{frametitle}\rule[-0.22em]{3.5pt}{1.15em}\hspace{0.28cm}\insertframetitle\par}%
+  \vskip0.3cm}
+
+% page number bottom right
+\setbeamertemplate{footline}{%
+  \hfill\raisebox{0.1cm}{\textcolor{soft}{\scriptsize\insertframenumber}}\hspace{0.45cm}\vspace{0.2cm}}
+
+% no word breaks anywhere
+\AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000}
+
+\tikzset{
+  card/.style={fill=card,rounded corners=6pt,inner sep=7pt,align=left,anchor=north west},
+  dark/.style={fill=accent,text=white},
+}
+
+% card content that starts at the top, so cards in a row line up
+\newcommand{\topbox}[3]{\parbox[t][#2][t]{#1}{\raggedright #3}}
+% bullet whose wrapped lines stay indented
+\newcommand{\bul}[1]{\par\hangindent=0.85em\hangafter=1\noindent\textbullet\ #1\par\vspace{3pt}}
+% done / open marks
+\newcommand{\done}{\textbf{\checkmark}\ }
+\newcommand{\open}{$\circ$\ }
+% small grey line under a slide
+\newcommand{\smallnote}[1]{{\scriptsize\textcolor{soft}{#1}}}
+
+\begin{document}
+
+% ───────────────────────── 1. title ─────────────────────────
+\begin{frame}[plain]
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      {\fontsize{54}{58}\selectfont\bfseries Coco}\\[0.5em]
+      {\large A digital everyday-assistance service for older adults, staffed by AI agents}\\[0.9em]
+      \rule{1.3cm}{2pt}\\[0.7em]
+      {\small Status update 3\\ Ren, Xingyu\\ \textcolor{soft}{Frontier Systems 2026/27 \,$\cdot$\, \talkdate}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{panda-idle}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ───────────────────────── 2. what you asked ─────────────────────────
+\begin{frame}[t]{Your two priorities from last time}
+  \vspace*{0.1cm}
+  \begin{tikzpicture}
+    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.3cm}{%
+      \textbf{1.\ Meet the users, pick one use case}\par\vspace{0.6em}\small
+      \done talked to 10 people (7 older adults, 3 children)\par\vspace{3pt}
+      \done Coco tried on my grandparents' phone\par\vspace{3pt}
+      \done whole app + Coco in Chinese\par\vspace{3pt}
+      \open one use case, end to end: next}};
+    \node[card,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.3cm}{%
+      \textbf{2.\ Voice fingerprint = biometric data}\par\vspace{0.6em}\small
+      \done explicit consent before setup\par\vspace{3pt}
+      \done now only on the phone, never on our server\par\vspace{3pt}
+      \done visitors' voices are never kept\par\vspace{3pt}
+      \open tests with older and hoarse voices: next}};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 3. who I talked to ─────────────────────────
+\begin{frame}[t]{I talked to 10 people in 4 households}
+  \vspace*{-0.1cm}
+  \begin{tikzpicture}[hh/.style={card,text width=2.75cm,inner sep=6pt,font=\small}]
+    \node[font=\small\bfseries,anchor=south west,inner sep=0pt] at (0,0.1) {7 older adults};
+    \node[hh] at (0,-0.15)    {\topbox{2.75cm}{1.9cm}{\textbf{My grandparents}\par\footnotesize couple}};
+    \node[hh] at (3.35,-0.15) {\topbox{2.75cm}{1.9cm}{\textbf{Grandma's sister}\par\footnotesize and her husband}};
+    \node[hh] at (6.7,-0.15)  {\topbox{2.75cm}{1.9cm}{\textbf{Our neighbours}\par\footnotesize older couple, same age}};
+    \node[hh,dark] at (10.05,-0.15) {\topbox{2.75cm}{1.9cm}{\textbf{My aunt's mother-in-law}\par\footnotesize lives alone, her family lives abroad}};
+    \node[font=\small\bfseries,anchor=south west,inner sep=0pt] at (0,-3.0) {3 adult children};
+    \node[hh,text width=6.1cm] at (0,-3.25) {\textbf{My parents}\par\footnotesize children of my grandparents};
+    \node[hh,dark,text width=6.1cm] at (6.7,-3.25) {\textbf{My aunt}\par\footnotesize abroad, far from her mother-in-law};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 4. what they told me ─────────────────────────
+\begin{frame}[t]{What they told me}
+  \vspace*{-0.1cm}
+  \begin{tikzpicture}[p/.style={card,text width=6.0cm,inner sep=6pt,font=\small}]
+    \node[p,dark] (a) at (0,0) {\textbf{Ads and fraud}\hfill\textbf{everyone}\par\footnotesize
+      can't tell if an ad is real; ads trick them into apps that keep popping up. The family deletes them every month.};
+    \node[p,below=0.2cm of a.south west,anchor=north west] (b) {\textbf{Forgetting}\par\footnotesize
+      appointments, medical conditions, next week's plans, the pot on the stove (burnt).};
+    \node[p,below=0.2cm of b.south west,anchor=north west] {\textbf{Forgetting what the family taught}\par\footnotesize
+      how the TV or the hot-water machine works, which medicine, which food is OK. Every family is different.};
+    \node[p] (d) at (7.25,0) {\textbf{``They're busy''}\par\footnotesize
+      they don't want to bother their children (\zh{不想麻烦子女}), so problems stay hidden.};
+    \node[p,below=0.2cm of d.south west,anchor=north west] {\textbf{Distance and time zones}\par\footnotesize
+      my aunt's family lives abroad: they can't follow their mother's health and hardly talk.};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 5. the real reason ─────────────────────────
+\begin{frame}[t]{The real problem: ``my children are busy''}
+  \vspace*{-0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.66\textwidth}
+      \begin{tikzpicture}
+        \node[card,text width=7.9cm] (a) at (0,0) {%
+          \textbf{My grandparents}\par\vspace{0.15em}\small
+          keep problems to themselves: ``your parents are busy''. Sometimes they call me instead, though I study abroad.};
+        \node[card,text width=7.9cm,anchor=north west] (b) at ([yshift=-0.2cm]a.south west) {%
+          \textbf{My aunt's family}\par\vspace{0.15em}\small
+          worried about their mother, but with the time difference they hardly talk.};
+        \node[card,dark,text width=7.9cm,anchor=north west] at ([yshift=-0.2cm]b.south west) {%
+          \textbf{This confirms your suggested niche:}\par\vspace{0.15em}\small
+          the link between busy children far away and a parent living alone.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \vspace{0.4cm}
+      \includegraphics[width=\textwidth]{panda-thinking}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ───────────────────────── 6. first real test ─────────────────────────
+\begin{frame}[t]{First real test: Coco on my grandparents' phone}
+  \vspace*{-0.1cm}
+  \begin{tikzpicture}
+    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.2cm}{%
+      \textbf{What went wrong}\par\vspace{0.5em}\small
+      \bul{they spoke Mandarin, Coco only knew English}
+      \bul{which button? how do I start and stop talking? Too much to remember}}};
+    \node[card,dark,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.2cm}{%
+      \textbf{What I changed}\par\vspace{0.5em}\small
+      \bul{whole app in Chinese: one button (EN / \zh{中}) switches every screen}
+      \bul{Coco listens, answers and speaks in simple Mandarin}
+      \bul{emergency number by country: 120 in China, not 112}
+      \bul{\textbf{next:} open the app and just talk, no buttons}}};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 7. new direction ─────────────────────────
+\begin{frame}[t]{New direction: the family teaches Coco once}
+  \vspace*{-0.2cm}
+  {\small \emph{The family teaches Coco once, Coco helps the parent every day, and never gets tired of being asked.}}\par\vspace{0.6em}
+  \begin{tikzpicture}[
+      m/.style={card,text width=4.0cm,inner sep=6pt,font=\small},
+      arr/.style={-{Stealth[length=2.5mm]},very thick,soft}]
+    \node[m] (c) at (0,0) {\topbox{4.0cm}{2.0cm}{\textbf{Family mode}\par\footnotesize
+      Coco asks the child: how does Mum's TV work? which pills, when? which food not?}};
+    \node[m,dark] (s) at (4.65,0) {\topbox{4.0cm}{2.0cm}{\textbf{Family memory}\par\footnotesize
+      how-tos, reminders, messages. One family account, two roles.}};
+    \node[m] (p) at (9.3,0) {\topbox{4.0cm}{2.0cm}{\textbf{Parent mode}\par\footnotesize
+      ``I want to watch TV'' $\to$ step by step, by voice. Reminders. ``Shall I leave your son a message?''}};
+    \draw[arr] (4.27,-1.2) -- (4.63,-1.2);
+    \draw[arr] (8.92,-1.2) -- (9.28,-1.2);
+  \end{tikzpicture}\par\vspace{0.6em}
+  \begin{tikzpicture}
+    \node[card,text width=6.0cm,inner sep=6pt] at (0,0) {\small\textbf{The child sees:} how-tos, reminders, messages the parent agreed to, emergencies.};
+    \node[card,text width=6.0cm,inner sep=6pt] at (7.25,0) {\small\textbf{Stays private:} the parent's chats with Coco, the voice fingerprint.};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 8. voiceprint ─────────────────────────
+\begin{frame}[t]{Voice fingerprint: now only on the phone}
+  \vspace*{-0.1cm}
+  \begin{tikzpicture}
+    \node[card,text width=6.0cm] at (0,0) {\topbox{6.0cm}{4.6cm}{%
+      \textbf{Done}\par\vspace{0.5em}\small
+      \bul{the check runs on the iPhone (Core ML, 40 MB)}
+      \bul{fingerprint never leaves the phone, not even to iCloud}
+      \bul{``I agree'' switch before setup; delete any time}
+      \bul{the server only learns ``user'' or ``someone else''}}};
+    \node[card,text width=6.0cm] at (7.25,0) {\topbox{6.0cm}{4.6cm}{%
+      \textbf{Fails safe}\par\vspace{0.5em}\small
+      \bul{wrongly ``someone else'': Coco still answers, just keeps private things private}
+      \bul{emergencies count, whoever says it}\par\vspace{0.6em}
+      \textbf{\normalsize Still open}\par\vspace{0.5em}
+      \bul{tests with older, hoarse and similar family voices}
+      \bul{speech-to-text still at OpenAI}}};
+  \end{tikzpicture}
+\end{frame}
+
+% ───────────────────────── 9. next two weeks ─────────────────────────
+\begin{frame}[t]{Next two weeks: one use case, end to end, in Chinese}
+  \vspace*{-0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.68\textwidth}
+      \begin{tikzpicture}
+        \node[card,dark,text width=8.3cm] (a) at (0,0) {%
+          \textbf{``I want to watch TV''}\\[0.2em]\small
+          my parents teach Coco how the TV works $\to$ my grandparents just open the app and ask $\to$ Coco walks them through it.};
+        \node[card,text width=8.3cm,anchor=north west] (b) at ([yshift=-0.25cm]a.south west) {%
+          \textbf{Voice-only parent mode}\\[0.2em]\small
+          open the app, Coco starts listening. Then back to my grandparents.};
+        \node[card,text width=8.3cm,anchor=north west] at ([yshift=-0.25cm]b.south west) {%
+          \textbf{Voice tests}\\[0.2em]\small
+          older voices, similar family members, a hoarse voice.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.29\textwidth}
+      \centering
+      \vspace{0.3cm}
+      \includegraphics[width=\textwidth]{panda-talking}
+      \par\vspace{0.4cm}{\scriptsize\color{soft}Code: github.com/\allowbreak renxingyu0822-cmd/Coco}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
