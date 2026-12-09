@@ -16,6 +16,53 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 
 ---
 
+## 2026-12-09 (talks with older adults + families: the problems, new direction)
+**Who I talked to (10 people, 4 households, before 9 Dec):**
+- 7 older adults: my grandparents (couple), my grandma's sister + her husband (couple), our neighbours (older couple,
+  same age as my grandparents), my aunt's husband's mother (lives alone, her family lives in another country).
+- 3 adult children: my parents, my aunt.
+
+**The problems they told me about:**
+1. **Ads and fraud (everyone mentioned it).** They can't tell if an ad is real, so they get scammed. Ads aimed at
+   older people trick them into installing apps that keep popping up ads and links. The family deletes these apps
+   every month; some don't even show on the home screen, so they're hard to find (likely Android).
+2. **Forgetting (my grandparents).** Their medical conditions, next week's plans, appointments, the pot on the stove
+   (burnt).
+3. **Forgetting what the family taught them.** How to use the TV, the hot-water machine and other devices; which
+   medicines to take; which food they may or may not eat. The family explained it, but they forget right away.
+   Each family has different devices, medicines and food rules.
+4. **"They're busy, I don't want to bother them" (不想麻烦子女).** Scams, health problems and loneliness stay hidden.
+   My grandparents said they don't contact my parents because they think they're busy; sometimes they contact me
+   (grandchild, studying abroad) instead, which isn't easy for them (rare, only my family).
+5. **Distance and time zones (my aunt's family).** Their mother lives alone, they live in another country. They are
+   very worried, can't keep track of her health, and with the time difference they hardly talk to her.
+
+**Decided (new direction):**
+- Core idea: *the family teaches Coco once, Coco helps the parent every day.* Coco never gets tired of being asked.
+- **One app, two modes:** parent mode + family mode, **one family account with two roles**. Shared: how-tos,
+  reminders, messages passed on with the parent's OK. Private: the parent's chats + voiceprint (server enforces it).
+  Demo: one fixed family. The family side may need several people (grandchildren too).
+- New priorities:
+  1. **Family-taught how-tos** (problems 2, 3): in family mode Coco interviews the child; in parent mode
+     "I want to watch TV" -> Coco walks them through it step by step by voice. Food/medicine: Coco only repeats what
+     the family/doctor said (keeps the "no health advice" rule).
+  2. **Reminders** (problem 2): the children can set them too.
+  3. **Family link** (problems 4, 5): Coco nudges the parent towards the family and passes messages, never secretly.
+     Asking for help must never feel like disturbing: "Shall I leave your son a message for when he's free?";
+     messages wait until the child is awake (time zones); with the parent's OK the family hears how they are doing.
+- Scam guard (problem 1, now incl. ads/unwanted apps) stays in January for now. Apple Music / web search move down.
+
+**Found (limits):**
+- Coco can't press TV buttons, see other apps' ads or delete apps (phones block that). Blocking installs =
+  Screen Time / Family Link / elder mode (长辈模式), set up by the children.
+- The how-tos may not need GBrain (a simple list per family might do), check later.
+- Simple interview questions for more talks: `docs/interviews/questionnaire.md` (8 for parents, 6 for children).
+
+**Open:** what phones the older adults use (app is iPhone-only); which problem to test in Chinese; scam guard
+January or earlier (everyone mentioned it).
+
+---
+
 ## 2026-12-09 (status: voiceprint privacy closed, app size)
 **Status:**
 - Voiceprint runs fully on the iPhone (Core ML + Keychain, consent step); the servers do no voice recognition.
@@ -32,42 +79,6 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 **Decided:**
 - **Voiceprint privacy (27 Nov feedback) counts as solved** for now. Open side points: privacy notice,
   where speech-to-text runs for China.
-- Next topic: meeting real users (feedback priority 1) and what goes into the 11 Dec update.
-
-**Later the same day: new direction (from talking to family and neighbours)**
-- **Talked to 10 people (4 households, before 9 Dec):** 7 older adults: my grandparents (couple), my grandma's
-  sister + her husband (couple), our neighbours (older couple, same age as my grandparents), my aunt's husband's
-  mother (lives alone, her family lives in another country); 3 adult children: my parents, my aunt.
-- **Who said what:** the ads problem came up with **everyone**. My grandparents: forgetting things. My aunt's
-  family: very worried about their mother, can't keep track of her health, and with the **time difference**
-  they hardly talk to her.
-- **Found:**
-  1. Ads and scams: they can't tell if an ad is real; ads trick them into installing apps that keep popping up
-     ads/links; the family deletes them every month, some don't even show on the home screen (likely Android).
-  2. Forgetting: medical conditions, next week's plans, appointments, the pot on the stove (burnt).
-  3. Devices: TV, hot-water machine... The family taught them, but they forget right away. Same for which
-     medicines to take and which food is OK.
-  4. They don't want to bother their children (不想麻烦子女): scams, health problems and loneliness stay hidden.
-- **Decided:**
-  - Core idea: *the family teaches Coco once, Coco helps the parent every day.* Coco never gets tired of being asked.
-  - **One app, two modes:** parent mode + family mode, **one family account with two roles**. Shared: how-tos,
-    reminders, messages passed on with the parent's OK. Private: the parent's chats + voiceprint (server enforces it).
-    Demo: one fixed family.
-  - New priorities: 1. family-taught how-tos (Coco interviews the child, then walks the parent through it step by
-    step by voice); 2. reminders (children can set them too); 3. family link (Coco nudges towards the family, passes
-    messages, never secretly). Apple Music / web search move down. Scam guard (now incl. ads/apps) stays January.
-  - Food/medicine: Coco only repeats what the family/doctor said (keeps the "no health advice" rule).
-- **Found (limits):** Coco can't press TV buttons, see other apps' ads or delete apps (phones block that);
-  blocking installs = Screen Time / Family Link / elder mode (长辈模式), set up by the children.
-  The how-tos may not need GBrain (a simple list per family might do), check later.
-- Simple interview questions: `docs/interviews/questionnaire.md` (8 for parents, 6 for children).
-- Asked my grandparents why they keep problems to themselves: they don't want to bother my parents because they
-  think they're busy. Sometimes they contact **me** (grandchild, studying abroad) instead, which isn't easy for them
-  (rare, only my family). -> the family side may need more than one person (grandchildren too), and Coco can lower
-  the bar: "Shall I leave your son a message for when he's free?" instead of a call that might disturb him.
-- Family abroad + time difference (aunt's family) = strong case for the family link: Coco can pass on messages
-  that wait until the child is awake, and tell them (with the mother's OK) how she is doing.
-- Open: what phone the older adults use (app is iPhone-only); which problem to test in Chinese.
 
 ---
 
