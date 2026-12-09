@@ -61,6 +61,10 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
   blocking installs = Screen Time / Family Link / elder mode (长辈模式), set up by the children.
   The how-tos may not need GBrain (a simple list per family might do), check later.
 - Simple interview questions: `docs/interviews/questionnaire.md` (8 for parents, 6 for children).
+- Asked my grandparents why they keep problems to themselves: they don't want to bother my parents because they
+  think they're busy. Sometimes they contact **me** (grandchild, studying abroad) instead, which isn't easy for them
+  (rare, only my family). -> the family side may need more than one person (grandchildren too), and Coco can lower
+  the bar: "Shall I leave your son a message for when he's free?" instead of a call that might disturb him.
 - Family abroad + time difference (aunt's family) = strong case for the family link: Coco can pass on messages
   that wait until the child is awake, and tell them (with the mother's OK) how she is doing.
 - Open: what phone the older adults use (app is iPhone-only); which problem to test in Chinese.
