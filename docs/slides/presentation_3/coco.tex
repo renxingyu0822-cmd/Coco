@@ -214,25 +214,51 @@
   {\small\textbf{Put aside:} calendar, Apple Music, web search. None of the 10 people mentioned them.}
 \end{frame}
 
-% ───────────────────────── 9. memory ─────────────────────────
-\begin{frame}[t]{Memory: our own, on the phone}
-  \vspace*{-0.2cm}
-  \begin{tikzpicture}[l/.style={card,text width=2.86cm,inner sep=7pt}]
-    \node[l] at (0,0)     {\topbox{2.86cm}{1.55cm}{\textbf{Right now}\par\vspace{0.3em}\small the current chat}};
-    \node[l] at (3.46,0)  {\topbox{2.86cm}{1.55cm}{\textbf{Temporary}\par\vspace{0.3em}\small deleted after the date}};
-    \node[l] at (6.92,0)   {\topbox{2.86cm}{1.55cm}{\textbf{The parent}\par\vspace{0.3em}\small private}};
-    \node[l,dark] at (10.38,0) {\topbox{2.86cm}{1.55cm}{\textbf{From family}\par\vspace{0.3em}\small how-tos, pills, food}};
-    \node[card,dark,text width=13.25cm,inner sep=7pt] at (0,-2.45) {%
-      \textbf{Privacy:} stays on the phone $\cdot$ ``Forget that'' $\cdot$ only the real user's words};
-    \node[card,text width=6.0cm,inner sep=7pt,font=\small] at (0,-3.55) {\topbox{6.0cm}{1.2cm}{%
-      \textbf{We lose:} backup to a new phone, use on a second device}};
-    \node[card,text width=6.0cm,inner sep=7pt,font=\small] at (7.25,-3.55) {\topbox{6.0cm}{1.2cm}{%
-      \textbf{But:} the iPhone backup restores it; the family resends instructions; no user's memory can reach another}};
-  \end{tikzpicture}\par\vspace{0.5em}
+% ───────────────────────── 9. memory layers ─────────────────────────
+\begin{frame}[t]{Memory: four layers}
+  \vspace*{-0.25cm}
+  {\small After each chat, Coco keeps the facts worth remembering (with a category and an expiry date).}\par\vspace{0.5em}
+  \begin{tikzpicture}[l/.style={card,text width=2.86cm,inner sep=7pt},
+      k/.style={font=\scriptsize\bfseries,text=soft}]
+    \node[l] at (0,0) {\topbox{2.86cm}{3.7cm}{\textbf{Right now}\par\vspace{0.4em}\footnotesize
+      the last 10 messages + which step we're on\par\vspace{0.5em}
+      \textit{``that one'' = the red button}\par\vspace{0.5em}
+      {\bfseries From:} the chat\par
+      {\bfseries Kept:} during the chat}};
+    \node[l] at (3.46,0) {\topbox{2.86cm}{3.7cm}{\textbf{Temporary}\par\vspace{0.4em}\footnotesize
+      things with a date\par\vspace{0.5em}
+      \textit{``my grandson visits on Sunday''}\par\vspace{0.5em}
+      {\bfseries From:} the parent\par
+      {\bfseries Kept:} until the date, then deleted}};
+    \node[l] at (6.92,0) {\topbox{2.86cm}{3.7cm}{\textbf{The parent}\par\vspace{0.4em}\footnotesize
+      family members, likes, daily routine\par\vspace{0.5em}
+      \textit{``my son lives in Shanghai''}\par\vspace{0.5em}
+      {\bfseries From:} the parent's own voice\par
+      {\bfseries Kept:} until ``forget that''}};
+    \node[l,dark] at (10.38,0) {\topbox{2.86cm}{3.7cm}{\textbf{From family}\par\vspace{0.4em}\footnotesize
+      instructions, pills, food rules\par\vspace{0.5em}
+      \textit{how to turn on the TV}\par\vspace{0.5em}
+      {\bfseries From:} the children\par
+      {\bfseries Kept:} until the family changes it}};
+  \end{tikzpicture}\par\vspace{0.4em}
+  \smallnote{Food and medicine: Coco only repeats what the family or doctor said, never its own advice.}
+\end{frame}
+
+% ───────────────────────── 10. memory privacy ─────────────────────────
+\begin{frame}[t]{Memory stays on the phone}
+  \vspace*{0.1cm}
+  \begin{tikzpicture}
+    \node[card,dark,text width=13.25cm,inner sep=9pt] at (0,0) {%
+      \textbf{Privacy:} stays on the phone $\cdot$ ``What do you remember about me?'' / ``Forget that'' $\cdot$ only the real user's words $\cdot$ asks first for health};
+    \node[card,text width=6.0cm,inner sep=9pt] at (0,-1.85) {\topbox{6.0cm}{1.6cm}{%
+      \textbf{We lose}\par\vspace{0.4em}\small backup to a new phone, use on a second device}};
+    \node[card,text width=6.0cm,inner sep=9pt] at (7.25,-1.85) {\topbox{6.0cm}{1.6cm}{%
+      \textbf{But}\par\vspace{0.4em}\small the iPhone backup restores it; the family resends instructions; no user's memory can reach another}};
+  \end{tikzpicture}\par\vspace{0.8em}
   \smallnote{No GBrain (built for a general companion). Layers inspired by an in-car AI assistant team.}
 \end{frame}
 
-% ───────────────────────── 10. next two weeks ─────────────────────────
+% ───────────────────────── 11. next two weeks ─────────────────────────
 \begin{frame}[t]{Next two weeks: one use case, end to end, in Chinese}
   \vspace*{-0.1cm}
   \begin{columns}[T,onlytextwidth]
