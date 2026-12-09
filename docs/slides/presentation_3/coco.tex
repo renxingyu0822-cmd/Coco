@@ -259,29 +259,23 @@
 \end{frame}
 
 % ───────────────────────── 11. next two weeks ─────────────────────────
-\begin{frame}[t]{Next two weeks: one use case, end to end, in Chinese}
-  \vspace*{-0.1cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.68\textwidth}
-      \begin{tikzpicture}
-        \node[card,dark,text width=8.3cm] (a) at (0,0) {%
-          \textbf{``I want to watch TV''}\\[0.2em]\small
-          my parents teach Coco how the TV works $\to$ my grandparents just open the app and ask $\to$ Coco walks them through it.};
-        \node[card,text width=8.3cm,anchor=north west] (b) at ([yshift=-0.25cm]a.south west) {%
-          \textbf{Voice-only parent mode}\\[0.2em]\small
-          open the app, Coco starts listening. Then back to my grandparents.};
-        \node[card,text width=8.3cm,anchor=north west] at ([yshift=-0.25cm]b.south west) {%
-          \textbf{Voice tests}\\[0.2em]\small
-          older voices, similar family members, a hoarse voice.};
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.29\textwidth}
-      \centering
-      \vspace{0.3cm}
-      \includegraphics[width=\textwidth]{panda-talking}
-      \par\vspace{0.4cm}{\scriptsize\color{soft}Code: github.com/\allowbreak renxingyu0822-cmd/Coco}
-    \end{column}
-  \end{columns}
+\begin{frame}[t]{Next two weeks: teach, learn, use}
+  \vspace*{-0.2cm}
+  {\small One use case, end to end, in Chinese: \textbf{``I want to watch TV''}}\par\vspace{0.6em}
+  \begin{tikzpicture}[
+      st/.style={card,text width=3.65cm,inner sep=8pt},
+      arr/.style={-{Stealth[length=2.5mm]},very thick,soft}]
+    \node[st] at (0,0) {\topbox{3.65cm}{2.25cm}{\textbf{1. Teach}\par\vspace{0.4em}\small
+      family mode: Coco asks my parents how the TV works, step by step}};
+    \node[st] at (4.6,0) {\topbox{3.65cm}{2.25cm}{\textbf{2. Learn}\par\vspace{0.4em}\small
+      Coco turns it into clear steps and saves them on my grandparents' phone}};
+    \node[st,dark] at (9.2,0) {\topbox{3.65cm}{2.25cm}{\textbf{3. Use}\par\vspace{0.4em}\small
+      parent mode: open the app, say ``I want to watch TV'', Coco guides them by voice}};
+    \draw[arr] (4.17,-1.35) -- (4.57,-1.35);
+    \draw[arr] (8.77,-1.35) -- (9.17,-1.35);
+  \end{tikzpicture}\par\vspace{0.7em}
+  {\small Then back to my grandparents to test it.}\par\vspace{0.3em}
+  \smallnote{Also: voice fingerprint tests with older voices. Code: github.com/renxingyu0822-cmd/Coco}
 \end{frame}
 
 \end{document}

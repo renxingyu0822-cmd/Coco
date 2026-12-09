@@ -38,6 +38,10 @@ Marketing/business plan (first market, interviews, trust model): separate, not p
 **Open:** memory switch: theirs can be switched off, ours was "always on, no switch" (Nov). Keep / switch for
 personal memory only / full switch?
 
+**Next (my decision, 10 Dec):** the next two weeks: build the **teach -> learn -> use** pipeline for one use case,
+"I want to watch TV", in Chinese: family mode (Coco asks my parents the steps) -> Coco saves clear steps on my
+grandparents' phone -> parent mode (open the app, ask, Coco guides by voice). Then test it with my grandparents.
+
 ---
 
 ## 2026-12-09 (long-term memory: own memory on the phone, no GBrain)
